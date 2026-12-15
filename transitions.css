@@ -1,0 +1,75 @@
+/* Thin dark blue border around the FindBack logo */
+.logo-img {
+  border: 1.5px solid #163354; /* Deep dark blue */
+  box-sizing: border-box;
+}
+
+/* Frosted Glass Bottom Tab Bar */
+.bottom-nav {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 
+    0 10px 30px rgba(22, 51, 46, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Remove mobile blue/gray tap highlight box on all links and buttons */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a, button, [role="button"], .nav-item, .quick-card, .chip, .photo-slot, .bounty-pill, .privacy-row {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; /* Prevents accidental text selection when tapping rapidly */
+}
+
+a:active, button:active, .quick-card:active, .nav-item:active {
+  transform: scale(0.97);
+  transition: transform 0.08s ease;
+}
+
+/* Native Cross-Document View Transitions (when served via Live Server / HTTP) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: 180ms cubic-bezier(0.4, 0, 1, 1) both fade-out;
+}
+::view-transition-new(root) {
+  animation: 220ms cubic-bezier(0, 0, 0.2, 1) both fade-in;
+}
+
+/* Smooth App-Like Fallback (works on file:// and all browsers) */
+.phone-frame {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+body.page-ready .phone-frame {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.page-leaving .phone-frame {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Keep the bottom nav pinned without fading awkwardly */
+.bottom-nav {
+  transition: none !important;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-6px); }
+}
