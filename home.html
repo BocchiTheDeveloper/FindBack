@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindBack - Home</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #E5E7E6; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .phone-frame {
+      width: 375px; height: 812px; background: #F5F9F7; border-radius: 36px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1); display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+    }
+    .scroll-area { flex: 1; overflow-y: auto; padding: 28px 20px 100px; }
+    .scroll-area::-webkit-scrollbar { display: none; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .greeting { font-size: 13px; color: #6B7C78; margin-bottom: 2px; }
+    h1 { font-size: 24px; font-weight: 800; color: #16332E; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: #DCF0E9; border: 1px solid #C3E3D8; }
+    .search-bar {
+      display: flex; align-items: center; gap: 10px; background: #FFFFFF;
+      border: 1px solid #E1E9E6; border-radius: 16px; height: 46px; padding: 0 14px;
+      text-decoration: none; color: #8A9995; font-size: 13.5px; margin-bottom: 18px;
+    }
+    .banner {
+      background: #1B7A6E; border-radius: 22px; padding: 20px; color: #FFFFFF;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px;
+    }
+    .banner .tag { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 6px; }
+    .banner h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .banner p { font-size: 12px; opacity: 0.9; line-height: 1.4; }
+    .section-title { font-size: 16px; font-weight: 800; color: #16332E; margin-bottom: 12px; }
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
+    .quick-card {
+      border-radius: 18px; padding: 20px 12px; text-align: center; text-decoration: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
+    .quick-lost { background: #E3F1DF; color: #16332E; }
+    .quick-found { background: #FDE3E1; color: #16332E; }
+    .quick-card span { font-size: 13px; font-weight: 700; }
+    .section-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .see-all { font-size: 12px; font-weight: 700; color: #1B7A6E; text-decoration: none; }
+    .item-card {
+      background: #FFFFFF; border: 1px solid #E3ECE9; border-radius: 18px; padding: 14px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+    }
+    .item-info { flex: 1; padding-right: 12px; }
+    .badge { font-size: 10px; font-weight: 800; color: #1B7A6E; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .item-title { font-size: 16px; font-weight: 800; color: #16332E; margin-bottom: 4px; }
+    .item-meta { font-size: 12px; color: #6B7C78; line-height: 1.35; }
+    .item-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .thumb {
+      width: 64px; height: 64px; background: #E7F2EE; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .explore-link { font-size: 12px; font-weight: 700; color: #1B7A6E; text-decoration: none; }
+    /* Bottom Nav */
+    .bottom-nav {
+      position: absolute; bottom: 16px; left: 16px; right: 16px; height: 68px;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+      border: 1px solid #E2ECE8; border-radius: 26px; display: flex;
+      justify-content: space-around; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      text-decoration: none; color: #7C8B87; font-size: 10px; font-weight: 600;
+    }
+    .nav-item.active { color: #1B7A6E; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="scroll-area">
+      <div class="header">
+        <div>
+          <p class="greeting">Good day!</p>
+          <h1>Find what matters.</h1>
+        </div>
+        <div class="avatar"></div>
+      </div>
+
+      <a href="search.html" class="search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2.5">
+          <circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <span>Search lost or found items</span>
+      </a>
+
+      <div class="banner">
+        <div>
+          <div class="tag">LOST SOMETHING?</div>
+          <h2>Let's bring it back.</h2>
+          <p>Report an item and let your community help.</p>
+        </div>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8">
+          <circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+      </div>
+
+      <h3 class="section-title">Quick actions</h3>
+      <div class="quick-grid">
+        <a href="report.html?type=lost" class="quick-card quick-lost">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2.8">
+            <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>I lost something</span>
+        </a>
+        <a href="report.html?type=found" class="quick-card quick-found">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E07A6B" stroke-width="2.8">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>I found something</span>
+        </a>
+      </div>
+
+      <div class="section-row">
+        <h3 class="section-title" style="margin-bottom:0;">Recently reported</h3>
+        <a href="search.html" class="see-all">See all</a>
+      </div>
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="badge">FOUND ITEM</div>
+          <div class="item-title">Black wallet</div>
+          <div class="item-meta">Reported near the campus library • 2h ago</div>
+        </div>
+        <div class="item-right">
+          <div class="thumb">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B8E85" stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+          <a href="search-wallet.html" class="explore-link">Explore &rarr;</a>
+        </div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-info">
+          <div class="badge">LOST ITEM</div>
+          <div class="item-title">Wireless earbuds</div>
+          <div class="item-meta">Last seen around the student center • Yesterday</div>
+        </div>
+        <div class="item-right">
+          <div class="thumb">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B8E85" stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+          <a href="search-earbuds.html" class="explore-link">Explore &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <a href="home.html" class="nav-item active">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+        <span>Home</span>
+      </a>
+      <a href="rewards.html" class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon></svg>
+        <span>Rewards</span>
+      </a>
+      <a href="report.html" class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        <span>Report</span>
+      </a>
+      <a href="alerts.html" class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        <span>Alerts</span>
+      </a>
+      <a href="index.html" class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="19" cy="12" r="2"></circle></svg>
+        <span>More</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

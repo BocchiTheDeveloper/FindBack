@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindBack - Search Reports</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #E5E7E6; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .phone-frame {
+      width: 375px; height: 812px; background: #F5F9F7; border-radius: 36px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1); padding: 28px 20px; overflow-y: auto;
+    }
+    .back-link { display: inline-block; font-size: 13px; font-weight: 700; color: #1B7A6E; text-decoration: none; margin-bottom: 14px; }
+    h1 { font-size: 26px; font-weight: 800; color: #16332E; margin-bottom: 16px; }
+    .search-box {
+      display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E1E9E6;
+      border-radius: 16px; height: 46px; padding: 0 14px; margin-bottom: 16px;
+    }
+    .search-box input { border: none; outline: none; font-size: 13.5px; width: 100%; color: #16332E; background: transparent; }
+    .search-box input::placeholder { color: #8A9995; }
+    .clear-btn {
+      background: none; border: none; color: #1B7A6E; font-weight: 700; font-size: 18px;
+      cursor: pointer; display: none; line-height: 1; padding: 2px 4px;
+    }
+    .clear-btn.visible { display: inline-block; }
+    .try-label { font-size: 12px; font-weight: 700; color: #52635F; margin-bottom: 8px; }
+    .chips { display: flex; gap: 8px; margin-bottom: 22px; }
+    .chip {
+      padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      background: #FFFFFF; color: #16332E; border: 1px solid #E1E9E6; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip.active { background: #DCF0E9; color: #1B7A6E; border-color: #BFE2D6; }
+    .res-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .res-head h2 { font-size: 16px; font-weight: 800; color: #16332E; }
+    .res-head span { font-size: 12px; color: #6B7C78; }
+    .item-card {
+      background: #FFFFFF; border: 1px solid #E3ECE9; border-radius: 18px; padding: 14px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+    }
+    .badge { font-size: 10px; font-weight: 800; color: #1B7A6E; margin-bottom: 4px; }
+    .item-title { font-size: 16px; font-weight: 800; color: #16332E; margin-bottom: 4px; }
+    .item-meta { font-size: 12px; color: #6B7C78; line-height: 1.35; max-width: 210px; }
+    .thumb {
+      width: 64px; height: 64px; background: #E7F2EE; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .empty-state {
+      display: none; text-align: center; padding: 36px 16px; color: #6B7C78; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <a href="home.html" class="back-link">&lsaquo; Home</a>
+    <h1>Search reports</h1>
+
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2.5">
+        <circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search lost or found items" />
+      <button type="button" id="clearBtn" class="clear-btn" aria-label="Clear search">&times;</button>
+    </div>
+
+    <div class="try-label">Try a search</div>
+    <div class="chips" id="filterChips">
+      <button type="button" class="chip active" data-filter="">All reports</button>
+      <button type="button" class="chip" data-filter="Wallet">Wallet</button>
+      <button type="button" class="chip" data-filter="Earbuds">Earbuds</button>
+    </div>
+
+    <div class="res-head">
+      <h2 id="sectionHeading">All reports</h2>
+      <span id="countText">2 reports</span>
+    </div>
+
+    <div id="reportsList">
+      <div class="item-card" data-keywords="black wallet found item campus library">
+        <div>
+          <div class="badge">FOUND ITEM</div>
+          <div class="item-title">Black wallet</div>
+          <div class="item-meta">Reported near the campus library • 2h ago</div>
+        </div>
+        <div class="thumb">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B8E85" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <div class="item-card" data-keywords="wireless earbuds lost item student center">
+        <div>
+          <div class="badge">LOST ITEM</div>
+          <div class="item-title">Wireless earbuds</div>
+          <div class="item-meta">Last seen around the student center • Yesterday</div>
+        </div>
+        <div class="thumb">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B8E85" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="emptyState" class="empty-state">No matching reports found.</div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.item-card');
+    const sectionHeading = document.getElementById('sectionHeading');
+    const countText = document.getElementById('countText');
+    const emptyState = document.getElementById('emptyState');
+
+    function applyFilter(queryText) {
+      const trimmed = queryText.trim();
+      const lower = trimmed.toLowerCase();
+
+      // Show or hide clear button
+      clearBtn.classList.toggle('visible', trimmed.length > 0);
+
+      // Update section heading ("All reports" vs "Search results")
+      sectionHeading.textContent = trimmed.length > 0 ? 'Search results' : 'All reports';
+
+      // Sync active state on filter chips
+      chips.forEach(chip => {
+        const chipFilter = chip.dataset.filter.toLowerCase();
+        chip.classList.toggle('active', chipFilter === lower);
+      });
+
+      // Filter report cards
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const keywords = card.dataset.keywords.toLowerCase();
+        const isMatch = lower === '' || keywords.includes(lower);
+        card.style.display = isMatch ? 'flex' : 'none';
+        if (isMatch) visibleCount++;
+      });
+
+      // Update count label & empty state
+      countText.textContent = `${visibleCount} report${visibleCount === 1 ? '' : 's'}`;
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    // Input typing listener
+    searchInput.addEventListener('input', (e) => {
+      applyFilter(e.target.value);
+    });
+
+    // Clear button listener
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      applyFilter('');
+      searchInput.focus();
+    });
+
+    // Pill chip click listeners
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filterValue = chip.dataset.filter;
+        searchInput.value = filterValue;
+        applyFilter(filterValue);
+      });
+    });
+
+    // Support URL query parameter (e.g. search.html?q=Wallet or search.html?q=Earbuds)
+    const urlQuery = new URLSearchParams(window.location.search).get('q');
+    if (urlQuery) {
+      searchInput.value = urlQuery;
+      applyFilter(urlQuery);
+    }
+  </script>
+</body>
+</html>
