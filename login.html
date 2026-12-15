@@ -10,11 +10,11 @@
     .phone-frame {
       width: 375px; height: 812px; background: #F5F9F7; border-radius: 36px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.1); display: flex; flex-direction: column;
-      justify-content: center; padding: 32px 26px;
+      justify-content: center; padding: 32px 26px; position: relative; overflow: hidden;
     }
-    .logo-placeholder {
-      width: 96px; height: 96px; background: #DCF0E9; border: 1px solid #C3E3D8;
-      border-radius: 26px; margin: 0 auto 22px;
+    .logo-img {
+      width: 100px; height: 100px; object-fit: contain;
+      border-radius: 26px; margin: 0 auto 22px; display: block;
     }
     h1 { font-size: 26px; font-weight: 800; color: #16332E; text-align: center; margin-bottom: 6px; }
     .subtitle { font-size: 13px; color: #6B7C78; text-align: center; margin-bottom: 26px; }
@@ -45,36 +45,122 @@
       border: 1px solid #E1E9E6; border-radius: 16px; text-decoration: none; cursor: pointer;
     }
     .legal { font-size: 10.5px; color: #7C8B87; line-height: 1.5; margin-top: 20px; }
+
+    /* Create Account Popup Modal */
+    .modal-backdrop {
+      position: absolute; inset: 0; background: rgba(22, 51, 46, 0.35);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 20;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; background: #FFFFFF; border-radius: 28px; padding: 22px 20px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.16); animation: popIn 0.16s ease-out;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .modal-title { font-size: 21px; font-weight: 800; color: #16332E; }
+    .modal-close {
+      width: 30px; height: 30px; border-radius: 50%; background: #F2F6F4; border: none;
+      color: #52635F; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .modal-sub { font-size: 12.5px; color: #6B7C78; margin-bottom: 18px; }
+    .modal-card input {
+      background: #F5F9F7; height: 44px; font-size: 13.5px; margin-bottom: 12px;
+    }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-top: 6px; }
+    .btn-cancel {
+      height: 46px; background: #FFFFFF; color: #16332E; font-size: 13.5px; font-weight: 700;
+      border: 1px solid #DCE7E3; border-radius: 14px; cursor: pointer;
+    }
+    .btn-create {
+      height: 46px; background: #1B7A6E; color: #FFFFFF; font-size: 13.5px; font-weight: 700;
+      border: none; border-radius: 14px; text-decoration: none;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
   </style>
+  <link rel="stylesheet" href="transitions.css" />
 </head>
 <body>
   <div class="phone-frame">
-    <div class="logo-placeholder"></div>
+    <img src="findback-logo.png" alt="FindBack Logo" class="logo-img" />
     <h1>Welcome to FindBack</h1>
     <p class="subtitle">Sign in to continue, or create an account.</p>
 
-    <form action="home.html">
+    <form onsubmit="handleAuthSubmit(event)">
       <label for="email">Email address</label>
-      <input type="email" id="email" placeholder="you@example.com" />
+      <input type="text" id="email" placeholder="you@example.com" required />
 
       <label for="password">Password</label>
-      <input type="password" id="password" placeholder="Enter your password" />
+      <input type="password" id="password" placeholder="Enter your password" required />
 
       <div class="forgot-row">
         <a href="#">Forgot password?</a>
       </div>
 
-      <a href="home.html" class="btn-primary">Sign in</a>
+      <button type="submit" class="btn-primary">Sign in</button>
     </form>
 
     <div class="divider"><span>OR</span></div>
 
-    <a href="home.html" class="btn-secondary">Create an account</a>
+    <button type="button" class="btn-secondary" onclick="openSignupModal()">Create an account</button>
 
     <p class="legal">
       By continuing, you agree to our Terms &amp; Privacy Policy.<br />
       Secure access to your FindBack account
     </p>
+
+    <!-- Create Account Popup -->
+    <div id="signupModal" class="modal-backdrop" onclick="if(event.target === this) closeSignupModal()">
+      <div class="modal-card">
+        <div class="modal-top">
+          <h2 class="modal-title">Create an account</h2>
+          <button type="button" class="modal-close" onclick="closeSignupModal()">&times;</button>
+        </div>
+        <p class="modal-sub">Join your campus community on FindBack.</p>
+
+        <form onsubmit="handleAuthSubmit(event)">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" placeholder="e.g. john_vanguard" required />
+
+          <label for="reg-email">Email address</label>
+          <input type="text" id="reg-email" placeholder="you@example.com" required />
+
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="Create a password" required />
+
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" onclick="closeSignupModal()">Cancel</button>
+            <button type="submit" class="btn-create">Create account</button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
+
+  <script>
+    function openSignupModal() {
+      document.getElementById('signupModal').classList.add('open');
+      setTimeout(() => document.getElementById('reg-username').focus(), 100);
+    }
+
+    function closeSignupModal() {
+      document.getElementById('signupModal').classList.remove('open');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      document.body.classList.remove('page-ready');
+      document.body.classList.add('page-leaving');
+      setTimeout(() => {
+        window.location.href = 'home.html';
+      }, 190);
+    }
+  </script>
+  <script src="transitions.js"></script>
 </body>
 </html>
