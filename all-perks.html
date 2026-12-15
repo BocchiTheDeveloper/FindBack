@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindBack - All Perks</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #E5E7E6; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .phone-frame {
+      width: 375px; height: 812px; background: #F5F9F7; border-radius: 36px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1); padding: 28px 20px; overflow-y: auto;
+    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .back-link { font-size: 13px; font-weight: 700; color: #1B7A6E; text-decoration: none; }
+    .pts-pill {
+      background: #E1F2EC; color: #1B7A6E; font-size: 11.5px; font-weight: 800;
+      padding: 6px 12px; border-radius: 999px;
+    }
+    h1 { font-size: 26px; font-weight: 800; color: #16332E; margin-bottom: 4px; }
+    .subtitle { font-size: 12.5px; color: #6B7C78; margin-bottom: 16px; }
+    .search-box {
+      display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E1E9E6;
+      border-radius: 16px; height: 46px; padding: 0 14px; margin-bottom: 20px;
+    }
+    .search-box input { border: none; outline: none; font-size: 13.5px; width: 100%; color: #16332E; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .sec-head h2 { font-size: 16px; font-weight: 800; color: #16332E; }
+    .sec-head span { font-size: 11.5px; color: #7C8B87; }
+    .perk-card {
+      background: #FFFFFF; border: 1px solid #E3ECE9; border-radius: 18px; padding: 14px;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+    }
+    .perk-left { display: flex; align-items: center; gap: 12px; }
+    .perk-icon {
+      width: 44px; height: 44px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .bg-sand { background: #F5EBE0; }
+    .bg-mint { background: #E1F2EC; }
+    .bg-sage { background: #E9F1EE; }
+    .perk-title { font-size: 14px; font-weight: 800; color: #16332E; }
+    .perk-biz { font-size: 12px; color: #52635F; }
+    .perk-addr { font-size: 11px; color: #8A9995; }
+    .pts-badge {
+      background: #E1F2EC; color: #1B7A6E; font-size: 11.5px; font-weight: 800;
+      padding: 6px 10px; border-radius: 10px; white-space: nowrap;
+    }
+    .pts-badge.muted { background: #EEF2F1; color: #6B7C78; }
+  </style>
+  <link rel="stylesheet" href="transitions.css" />
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="top-bar">
+      <a href="rewards.html" class="back-link">&lsaquo; Rewards</a>
+      <span class="pts-pill">180 pts available</span>
+    </div>
+
+    <h1>All perks</h1>
+    <p class="subtitle">Browse rewards from local businesses.</p>
+
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2.5">
+        <circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input type="text" id="perkSearch" placeholder="Search perks or businesses" onkeyup="filterPerks()" />
+    </div>
+
+    <div class="sec-head">
+      <h2>Community offers</h2>
+      <span>5 sample offers</span>
+    </div>
+
+    <div class="perk-card" data-search="regular hot drink juniper cafe">
+      <div class="perk-left">
+        <div class="perk-icon bg-sand">&#9749;</div>
+        <div>
+          <div class="perk-title">Regular hot drink</div>
+          <div class="perk-biz">Juniper Caf&eacute;</div>
+          <div class="perk-addr">24 Maple St</div>
+        </div>
+      </div>
+      <span class="pts-badge">100 pts</span>
+    </div>
+
+    <div class="perk-card" data-search="bakery pastry golden crumb bakery">
+      <div class="perk-left">
+        <div class="perk-icon bg-sand">&#129360;</div>
+        <div>
+          <div class="perk-title">Bakery pastry</div>
+          <div class="perk-biz">Golden Crumb Bakery</div>
+          <div class="perk-addr">76 Oak Ave</div>
+        </div>
+      </div>
+      <span class="pts-badge">120 pts</span>
+    </div>
+
+    <div class="perk-card" data-search="$5 off a sandwich market street deli">
+      <div class="perk-left">
+        <div class="perk-icon bg-sand">&#129386;</div>
+        <div>
+          <div class="perk-title">$5 off a sandwich</div>
+          <div class="perk-biz">Market Street Deli</div>
+          <div class="perk-addr">18 Market St</div>
+        </div>
+      </div>
+      <span class="pts-badge">160 pts</span>
+    </div>
+
+    <div class="perk-card" data-search="$5 bookstore voucher cornerstone books">
+      <div class="perk-left">
+        <div class="perk-icon bg-mint">&#127915;</div>
+        <div>
+          <div class="perk-title">$5 bookstore voucher</div>
+          <div class="perk-biz">Cornerstone Books</div>
+          <div class="perk-addr">9 Willow Ln</div>
+        </div>
+      </div>
+      <span class="pts-badge">150 pts</span>
+    </div>
+
+    <div class="perk-card" data-search="20-page print credit neighborhood print co">
+      <div class="perk-left">
+        <div class="perk-icon bg-sage">&#128424;</div>
+        <div>
+          <div class="perk-title">20-page print credit</div>
+          <div class="perk-biz">Neighborhood Print Co.</div>
+          <div class="perk-addr">32 Cedar Ave</div>
+        </div>
+      </div>
+      <span class="pts-badge muted">250 pts</span>
+    </div>
+  </div>
+
+  <script>
+    function filterPerks() {
+      const q = document.getElementById('perkSearch').value.toLowerCase();
+      document.querySelectorAll('.perk-card').forEach(card => {
+        card.style.display = card.dataset.search.includes(q) ? 'flex' : 'none';
+      });
+    }
+  </script>
+  <script src="transitions.js"></script>
+</body>
+</html>
