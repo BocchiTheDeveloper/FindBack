@@ -12,7 +12,7 @@
       box-shadow: 0 20px 50px rgba(0,0,0,0.1); display: flex; flex-direction: column;
       position: relative; overflow: hidden;
     }
-    .scroll-area { flex: 1; overflow-y: auto; padding: 28px 20px 104px; }
+    .scroll-area { flex: 1; overflow-y: auto; padding: 28px 20px 112px; }
     .scroll-area::-webkit-scrollbar { display: none; }
     h1 { font-size: 26px; font-weight: 800; color: #16332E; margin-bottom: 4px; }
     .subtitle { font-size: 12.5px; color: #6B7C78; margin-bottom: 16px; }
@@ -78,10 +78,10 @@
     }
     .bottom-nav {
       position: absolute; bottom: 16px; left: 16px; right: 16px; height: 68px;
-      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
-      border: 1px solid #E2ECE8; border-radius: 26px; display: flex;
-      justify-content: space-around; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-      z-index: 5;
+      background: rgba(255,255,255,0.42); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.72); border-radius: 26px; display: flex;
+      justify-content: space-around; align-items: center; box-shadow: 0 12px 32px rgba(22,51,46,0.12);
+      z-index: 15;
     }
     .nav-item {
       display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -89,7 +89,7 @@
     }
     .nav-item.active { color: #1B7A6E; font-weight: 700; }
 
-    /* Blurred Backdrop & Report Preview Modal */
+    /* Blurred Backdrop & Report Submit Modal */
     .modal-backdrop {
       position: absolute; inset: 0; background: rgba(22, 51, 46, 0.28);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -105,9 +105,16 @@
       from { transform: translateY(12px) scale(0.96); opacity: 0; }
       to { transform: translateY(0) scale(1); opacity: 1; }
     }
+    .modal-top-row {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
+    }
     .success-badge {
       width: 46px; height: 46px; border-radius: 14px; background: #DCF0E9;
-      display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .points-earned-pill {
+      display: none; background: #DCF0E9; color: #1B7A6E; font-size: 12px;
+      font-weight: 800; padding: 6px 12px; border-radius: 999px;
     }
     .modal-title {
       font-size: 24px; font-weight: 800; color: #16332E; line-height: 1.18; margin-bottom: 10px;
@@ -141,49 +148,51 @@
         </button>
       </div>
 
-      <div class="form-card">
-        <div class="card-title">Item details</div>
-        <label class="field-label">Item name</label>
-        <input type="text" placeholder="e.g. Black wallet" />
+      <form id="reportForm" onsubmit="handleReportSubmit(event)">
+        <div class="form-card">
+          <div class="card-title">Item details</div>
+          <label class="field-label" for="itemName">Item name</label>
+          <input type="text" id="itemName" placeholder="e.g. Black wallet" required />
 
-        <label class="field-label">Last seen near</label>
-        <input type="text" placeholder="e.g. Campus library" />
+          <label class="field-label" id="locationLabel" for="itemLocation">Last seen near</label>
+          <input type="text" id="itemLocation" placeholder="e.g. Campus library" required />
 
-        <label class="field-label">Description</label>
-        <textarea placeholder="Include details like color, brand, or a distinctive feature."></textarea>
+          <label class="field-label" for="itemDesc">Description</label>
+          <textarea id="itemDesc" placeholder="Include details like color, brand, or a distinctive feature."></textarea>
 
-        <div class="photo-header">
-          <span class="field-label" style="margin:0;">Item photos (optional)</span>
-          <span class="photo-count" id="photoCount">0 of 3 added</span>
+          <div class="photo-header">
+            <span class="field-label" style="margin:0;">Item photos (optional)</span>
+            <span class="photo-count" id="photoCount">0 of 3 added</span>
+          </div>
+          <div class="photo-grid">
+            <div class="photo-slot" onclick="addPhoto(this)">&#128444;<span>Add photo</span></div>
+            <div class="photo-slot" onclick="addPhoto(this)">&#128444;<span>Add photo</span></div>
+            <div class="photo-slot" onclick="addPhoto(this)">&#128444;<span>Add photo</span></div>
+          </div>
         </div>
-        <div class="photo-grid">
-          <div class="photo-slot" onclick="addPhoto(this)">&#128444;<span>Add photo</span></div>
-          <div class="photo-slot" onclick="addPhoto(this)">&#128444;<span>Add photo</span></div>
-          <div class="photo-slot" onclick="addPhoto(this)">&#128444;<span>Add photo</span></div>
-        </div>
-      </div>
 
-      <div class="bounty-card">
-        <div class="bounty-top">
-          <span class="field-label" style="margin:0;">Bounty (optional)</span>
-          <span class="bounty-status" id="bountyStatus">No bounty</span>
+        <div class="bounty-card" id="bountySection">
+          <div class="bounty-top">
+            <span class="field-label" style="margin:0;">Bounty (optional)</span>
+            <span class="bounty-status" id="bountyStatus">No bounty</span>
+          </div>
+          <p style="font-size:11.5px; color:#6B7C78;">Offer a reward in Philippine pesos (PHP).</p>
+          <div class="bounty-pills">
+            <button type="button" class="bounty-pill active" onclick="selectBounty(this, 'No bounty')">None</button>
+            <button type="button" class="bounty-pill" onclick="selectBounty(this, '₱100')">₱100</button>
+            <button type="button" class="bounty-pill" onclick="selectBounty(this, '₱250')">₱250</button>
+            <button type="button" class="bounty-pill" onclick="selectBounty(this, 'Custom')">Custom</button>
+          </div>
+          <input type="number" id="customBountyInput" min="1" placeholder="Enter amount in PHP" style="display:none; margin-top:10px; margin-bottom:0;" oninput="document.getElementById('bountyStatus').textContent = this.value ? '₱' + this.value : 'Custom'" />
         </div>
-        <p style="font-size:11.5px; color:#6B7C78;">Offer a reward in Philippine pesos (PHP).</p>
-        <div class="bounty-pills">
-          <button type="button" class="bounty-pill active" onclick="selectBounty(this, 'No bounty')">None</button>
-          <button type="button" class="bounty-pill" onclick="selectBounty(this, '₱100')">₱100</button>
-          <button type="button" class="bounty-pill" onclick="selectBounty(this, '₱250')">₱250</button>
-          <button type="button" class="bounty-pill" onclick="selectBounty(this, 'Custom')">Custom</button>
+
+        <div class="privacy-row checked" onclick="this.classList.toggle('checked')">
+          <span class="privacy-check">&#10003;</span>
+          <span>Keep personal details out of your report.</span>
         </div>
-        <input type="number" id="customBountyInput" placeholder="Enter amount in PHP" style="display:none; margin-top:10px; margin-bottom:0;" oninput="document.getElementById('bountyStatus').textContent = this.value ? '₱' + this.value : 'Custom'" />
-      </div>
 
-      <div class="privacy-row" onclick="this.classList.toggle('checked')">
-        <span class="privacy-check">&#10003;</span>
-        <span>Keep personal details out of your report.</span>
-      </div>
-
-      <button type="button" class="submit-btn" onclick="openSubmitModal()">Submit report</button>
+        <button type="submit" class="submit-btn">Submit report</button>
+      </form>
     </div>
 
     <nav class="bottom-nav">
@@ -210,25 +219,35 @@
     </nav>
 
     <!-- Blurred Background Submit Pop-up -->
-    <div id="submitModal" class="modal-backdrop" onclick="if(event.target === this) closeSubmitModal()">
+    <div id="submitModal" class="modal-backdrop">
       <div class="modal-card">
-        <div class="success-badge">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
+        <div class="modal-top-row">
+          <div class="success-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span id="pointsEarnedPill" class="points-earned-pill">+50 pts earned!</span>
         </div>
-        <h2 class="modal-title">Report preview<br />complete</h2>
-        <p class="modal-desc">This is a prototype. No report was posted.</p>
+        <h2 class="modal-title">Report posted!</h2>
+        <p id="modalDescText" class="modal-desc">Your item has been added to the campus feed.</p>
         <a href="home.html" class="btn-home">Back to Home</a>
       </div>
     </div>
   </div>
 
+  <script src="transitions.js"></script>
   <script>
+    let currentReportType = 'lost';
+
     function setType(type) {
+      currentReportType = type;
       document.getElementById('lostBtn').classList.toggle('selected', type === 'lost');
       document.getElementById('foundBtn').classList.toggle('selected', type === 'found');
+      document.getElementById('locationLabel').textContent = type === 'found' ? 'Found near' : 'Last seen near';
+      document.getElementById('bountySection').style.display = type === 'found' ? 'none' : 'block';
     }
+
     const params = new URLSearchParams(window.location.search);
     if (params.get('type') === 'found') setType('found');
 
@@ -248,18 +267,45 @@
       btn.classList.add('active');
       document.getElementById('bountyStatus').textContent = label;
       const customInput = document.getElementById('customBountyInput');
-      customInput.style.display = label === 'Custom' ? 'block' : 'none';
-      if (label === 'Custom') customInput.focus();
+      if (label === 'Custom') {
+        customInput.style.display = 'block';
+        customInput.focus();
+      } else {
+        customInput.style.display = 'none';
+        customInput.value = '';
+      }
     }
 
-    function openSubmitModal() {
+    function handleReportSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('itemName').value;
+      const location = document.getElementById('itemLocation').value;
+      const description = document.getElementById('itemDesc').value;
+      const bountyText = document.getElementById('bountyStatus').textContent;
+      const bounty = (currentReportType === 'lost' && bountyText !== 'No bounty' && bountyText !== 'Custom') ? bountyText : '';
+
+      const res = window.FindBackStore.addReport({
+        type: currentReportType,
+        title,
+        location,
+        description,
+        bounty
+      });
+
+      const pill = document.getElementById('pointsEarnedPill');
+      const desc = document.getElementById('modalDescText');
+
+      if (res.pointsEarned > 0) {
+        pill.style.display = 'inline-block';
+        pill.textContent = `+${res.pointsEarned} pts earned!`;
+        desc.textContent = `Thanks for helping the campus! Your balance is now ${res.totalPoints} pts and your report is live.`;
+      } else {
+        pill.style.display = 'none';
+        desc.textContent = `Your lost item report "${res.report.title}" is now live in Recently reported.`;
+      }
+
       document.getElementById('submitModal').classList.add('open');
     }
-
-    function closeSubmitModal() {
-      document.getElementById('submitModal').classList.remove('open');
-    }
   </script>
-  <script src="transitions.js"></script>
 </body>
 </html>
