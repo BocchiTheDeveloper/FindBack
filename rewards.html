@@ -12,14 +12,14 @@
       box-shadow: 0 20px 50px rgba(0,0,0,0.1); display: flex; flex-direction: column;
       position: relative; overflow: hidden;
     }
-    .scroll-area { flex: 1; overflow-y: auto; padding: 28px 20px 100px; }
+    .scroll-area { flex: 1; overflow-y: auto; padding: 28px 20px 112px; }
     .scroll-area::-webkit-scrollbar { display: none; }
     .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     h1 { font-size: 26px; font-weight: 800; color: #16332E; }
     .history-btn {
       background: #FFFFFF; border: 1px solid #DCE7E3; border-radius: 999px;
       padding: 6px 12px; font-size: 12px; font-weight: 700; color: #1B7A6E;
-      display: flex; align-items: center; gap: 5px; text-decoration: none;
+      display: flex; align-items: center; gap: 5px; text-decoration: none; cursor: pointer;
     }
     .subtitle { font-size: 12.5px; color: #6B7C78; margin-bottom: 18px; }
     .points-card {
@@ -42,20 +42,24 @@
     }
     .small-note { font-size: 11px; color: #7C8B87; margin-bottom: 12px; }
     .perk-card {
-      background: #FFFFFF; border: 1px solid #E3ECE9; border-radius: 18px; padding: 14px;
+      width: 100%; background: #FFFFFF; border: 1px solid #E3ECE9; border-radius: 18px; padding: 14px;
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+      cursor: pointer; text-align: left;
     }
     .perk-left { display: flex; align-items: center; gap: 12px; }
     .perk-icon {
       width: 44px; height: 44px; background: #F5EBE0; border-radius: 14px;
-      display: flex; align-items: center; justify-content: center; font-size: 20px;
+      display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
     }
     .perk-title { font-size: 14px; font-weight: 800; color: #16332E; }
     .perk-biz { font-size: 12px; color: #52635F; }
     .perk-addr { font-size: 11px; color: #8A9995; }
     .pts-badge {
       background: #E1F2EC; color: #1B7A6E; font-size: 11.5px; font-weight: 800;
-      padding: 6px 10px; border-radius: 10px; white-space: nowrap;
+      padding: 6px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;
+    }
+    .pts-badge.insufficient {
+      background: #F1F4F3; color: #8A9995;
     }
     .earn-title { font-size: 17px; font-weight: 800; color: #16332E; margin: 18px 0 10px; }
     .earn-card {
@@ -63,19 +67,71 @@
     }
     .earn-icon {
       width: 40px; height: 40px; background: #D5EAE2; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center; color: #1B7A6E; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; color: #1B7A6E; font-weight: 800; flex-shrink: 0;
     }
     .bottom-nav {
       position: absolute; bottom: 16px; left: 16px; right: 16px; height: 68px;
-      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
-      border: 1px solid #E2ECE8; border-radius: 26px; display: flex;
-      justify-content: space-around; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      background: rgba(255,255,255,0.42); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.72); border-radius: 26px; display: flex;
+      justify-content: space-around; align-items: center; box-shadow: 0 12px 32px rgba(22,51,46,0.12);
+      z-index: 15;
     }
     .nav-item {
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       text-decoration: none; color: #7C8B87; font-size: 10px; font-weight: 600;
     }
     .nav-item.active { color: #1B7A6E; font-weight: 700; }
+
+    /* Popups (Claim & History) */
+    .modal-backdrop {
+      position: absolute; inset: 0; background: rgba(22, 51, 46, 0.38);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 20;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-height: 82%; overflow-y: auto; background: #FFFFFF;
+      border-radius: 26px; padding: 22px 20px 20px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.18); animation: popIn 0.16s ease-out;
+    }
+    .modal-card::-webkit-scrollbar { display: none; }
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .modal-pill {
+      background: #E1F2EC; color: #1B7A6E; font-size: 10px; font-weight: 800;
+      letter-spacing: 0.5px; padding: 5px 10px; border-radius: 999px;
+    }
+    .modal-close {
+      width: 30px; height: 30px; border-radius: 50%; background: #F2F6F4; border: none;
+      color: #52635F; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .modal-title { font-size: 20px; font-weight: 800; color: #16332E; margin-bottom: 4px; }
+    .modal-desc { font-size: 12.5px; color: #6B7C78; line-height: 1.45; margin-bottom: 16px; }
+    .voucher-box {
+      background: #F5F9F7; border: 1px dashed #9FC7BA; border-radius: 14px;
+      padding: 12px; text-align: center; margin-bottom: 16px;
+    }
+    .voucher-code { font-size: 16px; font-weight: 800; color: #1B7A6E; letter-spacing: 1.5px; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; }
+    .btn-modal-primary {
+      width: 100%; height: 44px; background: #1B7A6E; color: #FFFFFF; font-size: 13.5px;
+      font-weight: 700; border: none; border-radius: 14px; cursor: pointer;
+    }
+    .btn-modal-primary:disabled {
+      background: #D5E0DC; color: #7C8B87; cursor: not-allowed;
+    }
+    .btn-modal-outline {
+      width: 100%; height: 44px; background: #FFFFFF; color: #16332E; font-size: 13.5px;
+      font-weight: 700; border: 1px solid #DCE7E3; border-radius: 14px; cursor: pointer;
+    }
+    .hist-item {
+      background: #F5F9F7; border: 1px solid #E3ECE9; border-radius: 14px;
+      padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+    }
   </style>
   <link rel="stylesheet" href="transitions.css" />
 </head>
@@ -84,7 +140,7 @@
     <div class="scroll-area">
       <div class="top-row">
         <h1>Rewards</h1>
-        <a href="#" class="history-btn">&#8634; History</a>
+        <button type="button" class="history-btn" onclick="openHistoryModal()">&#8634; History</button>
       </div>
       <p class="subtitle">Earn points by helping your neighbors recover lost items.</p>
 
@@ -92,7 +148,7 @@
         <div class="points-top">
           <div>
             <div class="points-label">AVAILABLE POINTS</div>
-            <div class="points-val">180 <span>pts</span></div>
+            <div class="points-val"><span id="pointsBalance" style="font-size:36px; font-weight:800;">180</span> <span>pts</span></div>
           </div>
           <div class="gift-box">&#127873;</div>
         </div>
@@ -103,50 +159,16 @@
         <h2>Community perks</h2>
         <a href="all-perks.html" class="see-all-pill">See all &rsaquo;</a>
       </div>
-      <p class="small-note">Sample offers</p>
+      <p class="small-note">Sample offers &middot; Tap a perk to claim</p>
 
-      <div class="perk-card">
-        <div class="perk-left">
-          <div class="perk-icon">&#9749;</div>
-          <div>
-            <div class="perk-title">Regular hot drink</div>
-            <div class="perk-biz">Juniper Caf&eacute;</div>
-            <div class="perk-addr">24 Maple St</div>
-          </div>
-        </div>
-        <span class="pts-badge">100 pts</span>
-      </div>
-
-      <div class="perk-card">
-        <div class="perk-left">
-          <div class="perk-icon">&#129360;</div>
-          <div>
-            <div class="perk-title">Bakery pastry</div>
-            <div class="perk-biz">Golden Crumb Bakery</div>
-            <div class="perk-addr">76 Oak Ave</div>
-          </div>
-        </div>
-        <span class="pts-badge">120 pts</span>
-      </div>
-
-      <div class="perk-card">
-        <div class="perk-left">
-          <div class="perk-icon">&#129386;</div>
-          <div>
-            <div class="perk-title">₱5 off a sandwich</div>
-            <div class="perk-biz">Ninang Joey</div>
-            <div class="perk-addr">Erlynville, tagum city</div>
-          </div>
-        </div>
-        <span class="pts-badge">160 pts</span>
-      </div>
+      <div id="perksList"></div>
 
       <h3 class="earn-title">How to earn</h3>
       <div class="earn-card">
         <div class="earn-icon">&#10003;</div>
         <div>
           <div class="perk-title">Return a lost item</div>
-          <div class="perk-biz" style="font-size:11.5px; margin-top:2px;">You'll earn points once the owner confirms the return.</div>
+          <div class="perk-biz" style="font-size:11.5px; margin-top:2px;">You'll earn +50 points when you report &amp; return a found item.</div>
         </div>
       </div>
     </div>
@@ -173,7 +195,156 @@
         <span>More</span>
       </a>
     </nav>
+
+    <!-- Claim Perk Modal -->
+    <div id="perkModal" class="modal-backdrop" onclick="if(event.target === this) closeModal('perkModal')">
+      <div id="perkStepConfirm" class="modal-card">
+        <div class="modal-top">
+          <span id="confirmCostPill" class="modal-pill">100 PTS</span>
+          <button type="button" class="modal-close" onclick="closeModal('perkModal')">&times;</button>
+        </div>
+        <h2 id="confirmTitle" class="modal-title">Regular hot drink</h2>
+        <p id="confirmBiz" class="modal-desc">Juniper Caf&eacute; &middot; Apokon Rd, Tagum City</p>
+        <p id="confirmBalanceNote" class="modal-desc" style="margin-bottom:18px;"></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-modal-outline" onclick="closeModal('perkModal')">Cancel</button>
+          <button type="button" id="confirmClaimBtn" class="btn-modal-primary" onclick="executeClaim()">Claim reward</button>
+        </div>
+      </div>
+
+      <div id="perkStepSuccess" class="modal-card" style="display:none;">
+        <div class="modal-top">
+          <span class="modal-pill">REDEEMED</span>
+        </div>
+        <h2 class="modal-title">Perk claimed!</h2>
+        <p id="successDesc" class="modal-desc">Show this voucher code at the counter.</p>
+        <div class="voucher-box">
+          <div style="font-size:10.5px; color:#6B7C78; margin-bottom:4px;">VOUCHER CODE</div>
+          <div id="voucherCode" class="voucher-code">FB-JUNIPER-100</div>
+        </div>
+        <button type="button" class="btn-modal-primary" onclick="closeModal('perkModal')">Done</button>
+      </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal-backdrop" onclick="if(event.target === this) closeModal('historyModal')">
+      <div class="modal-card">
+        <div class="modal-top">
+          <span class="modal-pill">REDEMPTIONS</span>
+          <button type="button" class="modal-close" onclick="closeModal('historyModal')">&times;</button>
+        </div>
+        <h2 class="modal-title">Points history</h2>
+        <p class="modal-desc">Your claimed community perks.</p>
+        <div id="historyList" style="margin-bottom:14px;"></div>
+        <button type="button" class="btn-modal-primary" onclick="closeModal('historyModal')">Close</button>
+      </div>
+    </div>
   </div>
+
   <script src="transitions.js"></script>
+  <script>
+    let selectedPerk = null;
+
+    function renderRewardsPage() {
+      const pts = window.FindBackStore.getPoints();
+      const featuredPerks = window.FindBackStore.getPerks().slice(0, 3);
+      document.getElementById('pointsBalance').textContent = pts;
+
+      const list = document.getElementById('perksList');
+      list.innerHTML = '';
+
+      featuredPerks.forEach(perk => {
+        const canAfford = pts >= perk.cost;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'perk-card';
+        btn.onclick = () => openPerkModal(perk);
+        btn.innerHTML = `
+          <div class="perk-left">
+            <div class="perk-icon">${perk.icon}</div>
+            <div>
+              <div class="perk-title">${perk.title}</div>
+              <div class="perk-biz">${perk.biz}</div>
+              <div class="perk-addr">${perk.addr}</div>
+            </div>
+          </div>
+          <span class="pts-badge ${canAfford ? '' : 'insufficient'}">${perk.cost} pts</span>
+        `;
+        list.appendChild(btn);
+      });
+    }
+
+    function openPerkModal(perk) {
+      selectedPerk = perk;
+      const pts = window.FindBackStore.getPoints();
+      const canAfford = pts >= perk.cost;
+
+      document.getElementById('confirmCostPill').textContent = `${perk.cost} PTS`;
+      document.getElementById('confirmTitle').textContent = perk.title;
+      document.getElementById('confirmBiz').textContent = `${perk.biz} · ${perk.addr}`;
+
+      const noteEl = document.getElementById('confirmBalanceNote');
+      const claimBtn = document.getElementById('confirmClaimBtn');
+
+      if (canAfford) {
+        noteEl.textContent = `This will deduct ${perk.cost} pts from your ${pts} pts balance (remaining: ${pts - perk.cost} pts).`;
+        claimBtn.disabled = false;
+        claimBtn.textContent = 'Claim reward';
+      } else {
+        noteEl.textContent = `You have ${pts} pts, which is ${perk.cost - pts} pts short. Report a found item to earn +50 pts!`;
+        claimBtn.disabled = true;
+        claimBtn.textContent = 'Not enough points';
+      }
+
+      document.getElementById('perkStepConfirm').style.display = 'block';
+      document.getElementById('perkStepSuccess').style.display = 'none';
+      document.getElementById('perkModal').classList.add('open');
+    }
+
+    function executeClaim() {
+      if (!selectedPerk) return;
+      const res = window.FindBackStore.claimReward(selectedPerk.id, selectedPerk.cost);
+      if (!res.ok) return;
+
+      document.getElementById('successDesc').textContent = `${selectedPerk.title} at ${selectedPerk.biz} redeemed! Remaining balance: ${res.points} pts.`;
+      document.getElementById('voucherCode').textContent = selectedPerk.code;
+
+      document.getElementById('perkStepConfirm').style.display = 'none';
+      document.getElementById('perkStepSuccess').style.display = 'block';
+      renderRewardsPage();
+    }
+
+    function openHistoryModal() {
+      const claimed = window.FindBackStore.getClaimedRewards();
+      const catalog = window.FindBackStore.getPerks();
+      const container = document.getElementById('historyList');
+
+      if (!claimed.length) {
+        container.innerHTML = `<p class="modal-desc" style="margin-bottom:4px;">No rewards claimed yet. Tap any perk card to redeem your points!</p>`;
+      } else {
+        container.innerHTML = claimed.slice().reverse().map(entry => {
+          const perk = catalog.find(p => p.id === entry.id) || { title: 'Community perk', biz: 'Partner store', cost: 100 };
+          return `
+            <div class="hist-item">
+              <div>
+                <div style="font-size:13.5px; font-weight:800; color:#16332E;">${perk.title}</div>
+                <div style="font-size:11.5px; color:#6B7C78;">${perk.biz} &middot; ${entry.claimedAt}</div>
+              </div>
+              <span class="pts-badge" style="background:#FDE5E1; color:#9E472A;">-${perk.cost} pts</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('historyModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderRewardsPage);
+  </script>
 </body>
 </html>
