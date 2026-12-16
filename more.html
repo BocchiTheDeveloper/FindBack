@@ -12,15 +12,15 @@
       box-shadow: 0 20px 50px rgba(0,0,0,0.1); display: flex; flex-direction: column;
       position: relative; overflow: hidden;
     }
-    .scroll-area { flex: 1; overflow-y: auto; padding: 28px 20px 110px; }
+    .scroll-area { flex: 1; overflow-y: auto; padding: 28px 20px 112px; }
     .scroll-area::-webkit-scrollbar { display: none; }
     h1 { font-size: 26px; font-weight: 800; color: #16332E; margin-bottom: 18px; }
 
     /* Profile Card */
     .profile-card {
-      background: #1B7A6E; border-radius: 22px; padding: 18px; color: #FFFFFF;
+      width: 100%; background: #1B7A6E; border: none; border-radius: 22px; padding: 18px; color: #FFFFFF;
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;
-      text-decoration: none; cursor: default;
+      text-decoration: none; cursor: pointer; text-align: left;
     }
     .profile-left { display: flex; align-items: center; gap: 14px; }
     .profile-avatar {
@@ -37,8 +37,9 @@
       overflow: hidden; margin-bottom: 22px;
     }
     .menu-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 16px; text-decoration: none; color: inherit; cursor: default;
+      width: 100%; background: transparent; border: none; display: flex; align-items: center;
+      justify-content: space-between; padding: 14px 16px; text-decoration: none;
+      color: inherit; cursor: pointer; text-align: left;
     }
     .menu-row + .menu-row { border-top: 1px solid #EDF3F1; }
     .row-left { display: flex; align-items: center; gap: 12px; }
@@ -59,10 +60,10 @@
     /* Bottom Nav */
     .bottom-nav {
       position: absolute; bottom: 16px; left: 16px; right: 16px; height: 68px;
-      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
-      border: 1px solid #E2ECE8; border-radius: 26px; display: flex;
-      justify-content: space-around; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-      z-index: 5;
+      background: rgba(255,255,255,0.42); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.72); border-radius: 26px; display: flex;
+      justify-content: space-around; align-items: center; box-shadow: 0 12px 32px rgba(22,51,46,0.12);
+      z-index: 15;
     }
     .nav-item {
       display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -70,32 +71,91 @@
     }
     .nav-item.active { color: #1B7A6E; font-weight: 700; }
 
-    /* Sign Out Confirmation Modal */
+    /* Shared Popup Modals */
     .modal-backdrop {
-      position: absolute; inset: 0; background: rgba(22, 51, 46, 0.35);
+      position: absolute; inset: 0; background: rgba(22, 51, 46, 0.38);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center;
       padding: 20px; z-index: 20;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
-      width: 100%; background: #FFFFFF; border-radius: 26px; padding: 24px 22px 20px;
-      box-shadow: 0 20px 44px rgba(0,0,0,0.16); animation: popIn 0.16s ease-out;
+      width: 100%; max-height: 86%; overflow-y: auto; background: #FFFFFF;
+      border-radius: 26px; padding: 22px 20px 20px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.18); animation: popIn 0.16s ease-out;
     }
+    .modal-card::-webkit-scrollbar { display: none; }
     @keyframes popIn {
       from { transform: scale(0.95); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .modal-pill {
+      background: #E1F2EC; color: #1B7A6E; font-size: 10px; font-weight: 800;
+      letter-spacing: 0.5px; padding: 5px 10px; border-radius: 999px;
+    }
+    .modal-close {
+      width: 30px; height: 30px; border-radius: 50%; background: #F2F6F4; border: none;
+      color: #52635F; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .modal-title { font-size: 20px; font-weight: 800; color: #16332E; margin-bottom: 4px; }
+    .modal-desc { font-size: 12.5px; color: #6B7C78; line-height: 1.45; margin-bottom: 16px; }
+
+    /* Profile Modal Styles */
+    .profile-hero {
+      display: flex; align-items: center; gap: 12px; background: #F5F9F7;
+      border: 1px solid #E3ECE9; border-radius: 16px; padding: 12px; margin-bottom: 14px;
+    }
+    .profile-hero-badge {
+      width: 44px; height: 44px; border-radius: 14px; background: #DCF0E9;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .field-label { display: block; font-size: 11.5px; font-weight: 700; color: #16332E; margin-bottom: 5px; }
+    .modal-input {
+      width: 100%; height: 42px; background: #F5F9F7; border: 1px solid #DCE7E3;
+      border-radius: 12px; padding: 0 12px; font-size: 13px; color: #16332E;
+      margin-bottom: 12px; outline: none;
+    }
+    .modal-input:focus { border-color: #1B7A6E; }
+
+    /* My Reports Modal Styles */
+    .report-mini-card {
+      background: #F5F9F7; border: 1px solid #E3ECE9; border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 10px;
+    }
+    .report-mini-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px; }
+    .status-chip {
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: #DCF0E9; color: #1B7A6E; white-space: nowrap;
+    }
+    .status-chip.pending { background: #FDE8E6; color: #9E472A; }
+    .resolve-btn {
+      margin-top: 8px; background: #FFFFFF; border: 1px solid #DCE7E3; color: #1B7A6E;
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 10px; cursor: pointer;
+    }
+
+    /* Help Center FAQ & Privacy Cards */
+    .info-block {
+      background: #F5F9F7; border: 1px solid #E3ECE9; border-radius: 15px;
+      padding: 12px 14px; margin-bottom: 10px;
+    }
+    .info-block-title { font-size: 13px; font-weight: 800; color: #16332E; margin-bottom: 4px; }
+    .info-block-text { font-size: 12px; color: #52635F; line-height: 1.45; }
+
+    /* Modal Buttons */
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .btn-modal-primary {
+      width: 100%; height: 44px; background: #1B7A6E; color: #FFFFFF; font-size: 13.5px;
+      font-weight: 700; border: none; border-radius: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; text-decoration: none;
+    }
+    .btn-modal-outline {
+      width: 100%; height: 44px; background: #FFFFFF; color: #16332E; font-size: 13.5px;
+      font-weight: 700; border: 1px solid #DCE7E3; border-radius: 14px; cursor: pointer;
+    }
     .warn-badge {
       width: 44px; height: 44px; border-radius: 14px; background: #FDE5E1;
       display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
-    }
-    .modal-title { font-size: 20px; font-weight: 800; color: #16332E; margin-bottom: 6px; }
-    .modal-desc { font-size: 13px; color: #6B7C78; line-height: 1.45; margin-bottom: 20px; }
-    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn-cancel {
-      height: 44px; background: #FFFFFF; color: #16332E; font-size: 13.5px; font-weight: 700;
-      border: 1px solid #DCE7E3; border-radius: 14px; cursor: pointer;
     }
     .btn-confirm-signout {
       height: 44px; background: #9E472A; color: #FFFFFF; font-size: 13.5px; font-weight: 700;
@@ -111,7 +171,7 @@
       <h1>More</h1>
 
       <!-- Your Profile Card -->
-      <a href="#" class="profile-card" onclick="return false;">
+      <button type="button" class="profile-card" onclick="openModal('profileModal')">
         <div class="profile-left">
           <div class="profile-avatar">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -120,19 +180,19 @@
             </svg>
           </div>
           <div>
-            <div class="profile-title">Your profile</div>
-            <div class="profile-sub">View and edit your personal details.</div>
+            <div id="cardProfileName" class="profile-title">Your profile</div>
+            <div id="cardProfileSub" class="profile-sub">View and edit your personal details.</div>
           </div>
         </div>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
-      </a>
+      </button>
 
       <!-- Account Section -->
       <div class="group-label">Account</div>
       <div class="menu-group">
-        <a href="#" class="menu-row" onclick="return false;">
+        <a href="settings.html" class="menu-row">
           <div class="row-left">
             <div class="row-icon">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -152,7 +212,7 @@
           </svg>
         </a>
 
-        <a href="#" class="menu-row" onclick="return false;">
+        <button type="button" class="menu-row" onclick="openModal('reportsModal')">
           <div class="row-left">
             <div class="row-icon">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -170,13 +230,13 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C8B87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
-        </a>
+        </button>
       </div>
 
       <!-- Help and Information Section -->
       <div class="group-label">Help and information</div>
       <div class="menu-group">
-        <a href="#" class="menu-row" onclick="return false;">
+        <button type="button" class="menu-row" onclick="openModal('helpModal')">
           <div class="row-left">
             <div class="row-icon">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -193,9 +253,9 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C8B87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
-        </a>
+        </button>
 
-        <a href="#" class="menu-row" onclick="return false;">
+        <a href="about.html" class="menu-row">
           <div class="row-left">
             <div class="row-icon">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -214,7 +274,7 @@
           </svg>
         </a>
 
-        <a href="#" class="menu-row" onclick="return false;">
+        <button type="button" class="menu-row" onclick="openModal('privacyModal')">
           <div class="row-left">
             <div class="row-icon">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -230,11 +290,11 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C8B87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
-        </a>
+        </button>
       </div>
 
       <!-- Sign Out Button -->
-      <button type="button" class="signout-card" onclick="openSignoutModal()">
+      <button type="button" class="signout-card" onclick="openModal('signoutModal')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9E472A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
           <polyline points="16 17 21 12 16 7"></polyline>
@@ -268,8 +328,110 @@
       </a>
     </nav>
 
-    <!-- Sign Out Confirmation Popup -->
-    <div id="signoutModal" class="modal-backdrop" onclick="if(event.target === this) closeSignoutModal()">
+    <!-- 1. Your Profile Modal -->
+    <div id="profileModal" class="modal-backdrop" onclick="if(event.target === this) closeModal('profileModal')">
+      <div class="modal-card">
+        <div class="modal-top">
+          <span class="modal-pill">STUDENT PROFILE</span>
+          <button type="button" class="modal-close" onclick="closeModal('profileModal')">&times;</button>
+        </div>
+        <h2 class="modal-title">Your profile</h2>
+        <p class="modal-desc">Update how your campus details appear on FindBack.</p>
+
+        <div class="profile-hero">
+          <div class="profile-hero-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <div>
+            <div id="previewName" style="font-size:14px; font-weight:800; color:#16332E;">Campus Student</div>
+            <div id="previewSub" style="font-size:11.5px; color:#6B7C78;">Verified Campus Member &middot; 180 pts</div>
+          </div>
+        </div>
+
+        <label class="field-label" for="profNameInput">Display name</label>
+        <input type="text" id="profNameInput" class="modal-input" value="Campus Student" />
+
+        <label class="field-label" for="profEmailInput">Campus email</label>
+        <input type="text" id="profEmailInput" class="modal-input" value="student@campus.edu" />
+
+        <label class="field-label" for="profIdInput">Student ID (hidden from public)</label>
+        <input type="text" id="profIdInput" class="modal-input" value="2026-01482" />
+
+        <div class="modal-actions">
+          <button type="button" class="btn-modal-outline" onclick="closeModal('profileModal')">Cancel</button>
+          <button type="button" class="btn-modal-primary" onclick="saveProfile()">Save changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. My Reports Modal -->
+    <div id="reportsModal" class="modal-backdrop" onclick="if(event.target === this) closeModal('reportsModal')">
+      <div class="modal-card" id="reportsModalCard"></div>
+    </div>
+
+    <!-- 3. Help Center Modal -->
+    <div id="helpModal" class="modal-backdrop" onclick="if(event.target === this) closeModal('helpModal')">
+      <div class="modal-card">
+        <div class="modal-top">
+          <span class="modal-pill">SUPPORT</span>
+          <button type="button" class="modal-close" onclick="closeModal('helpModal')">&times;</button>
+        </div>
+        <h2 class="modal-title">Help center</h2>
+        <p class="modal-desc">Quick answers for reporting, claiming, and returning items.</p>
+
+        <div class="info-block">
+          <div class="info-block-title">How do I report a lost or found item?</div>
+          <div class="info-block-text">Tap the <strong>Report (+)</strong> tab in the bottom bar, pick whether you lost or found it, add location details, and submit.</div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-block-title">How do item claims stay safe?</div>
+          <div class="info-block-text">Keep unique serial numbers or wallet contents out of your post so the owner can verify ownership in chat before meeting in a public campus spot.</div>
+        </div>
+
+        <div class="info-block" style="margin-bottom:16px;">
+          <div class="info-block-title">How do rewards and bounties work?</div>
+          <div class="info-block-text">Returning found items earns community points redeemable in the <strong>Rewards</strong> tab, plus any optional PHP bounty offered by the owner.</div>
+        </div>
+
+        <button type="button" class="btn-modal-primary" onclick="closeModal('helpModal')">Got it</button>
+      </div>
+    </div>
+
+    <!-- 4. Privacy Policy Modal -->
+    <div id="privacyModal" class="modal-backdrop" onclick="if(event.target === this) closeModal('privacyModal')">
+      <div class="modal-card">
+        <div class="modal-top">
+          <span class="modal-pill">DATA &amp; SAFETY</span>
+          <button type="button" class="modal-close" onclick="closeModal('privacyModal')">&times;</button>
+        </div>
+        <h2 class="modal-title">Privacy policy</h2>
+        <p class="modal-desc">How FindBack protects student privacy on campus.</p>
+
+        <div class="info-block">
+          <div class="info-block-title">1. Minimal personal information</div>
+          <div class="info-block-text">Your student ID number and email address are never displayed publicly on lost-and-found listings.</div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-block-title">2. Approximate campus locations</div>
+          <div class="info-block-text">Reports only show general campus landmarks (such as the library or student center) rather than live GPS tracking.</div>
+        </div>
+
+        <div class="info-block" style="margin-bottom:16px;">
+          <div class="info-block-title">3. In-app messaging</div>
+          <div class="info-block-text">Coordinate pickups directly inside FindBack without sharing your personal phone number or social handles.</div>
+        </div>
+
+        <button type="button" class="btn-modal-primary" onclick="closeModal('privacyModal')">Close</button>
+      </div>
+    </div>
+
+    <!-- 5. Sign Out Confirmation Modal -->
+    <div id="signoutModal" class="modal-backdrop" onclick="if(event.target === this) closeModal('signoutModal')">
       <div class="modal-card">
         <div class="warn-badge">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9E472A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -281,22 +443,98 @@
         <h2 class="modal-title">Sign out?</h2>
         <p class="modal-desc">Are you sure you want to sign out?</p>
         <div class="modal-actions">
-          <button type="button" class="btn-cancel" onclick="closeSignoutModal()">Cancel</button>
-          <a href="login.html" class="btn-confirm-signout">Sign out</a>
+          <button type="button" class="btn-modal-outline" onclick="closeModal('signoutModal')">Cancel</button>
+          <button type="button" class="btn-confirm-signout" onclick="handleSignOut()">Sign out</button>
         </div>
       </div>
     </div>
   </div>
 
+  <script src="transitions.js"></script>
   <script>
-    function openSignoutModal() {
-      document.getElementById('signoutModal').classList.add('open');
+    function syncMoreProfile() {
+      const user = window.FindBackStore.getUser();
+      const pts = window.FindBackStore.getPoints();
+
+      document.getElementById('cardProfileName').textContent = user.username;
+      document.getElementById('cardProfileSub').textContent = `${user.email} • ${pts} pts`;
+
+      document.getElementById('previewName').textContent = user.username;
+      document.getElementById('previewSub').textContent = `Verified Campus Member · ${pts} pts`;
+      document.getElementById('profNameInput').value = user.username;
+      document.getElementById('profEmailInput').value = user.email;
+      document.getElementById('profIdInput').value = user.studentId || '2026-01482';
+
+      const reportsModalCard = document.getElementById('reportsModalCard');
+      const userReports = window.FindBackStore.getReports().filter(r => r.isUserReport);
+      const listHtml = userReports.length
+        ? userReports.map(r => `
+            <div class="report-mini-card">
+              <div class="report-mini-top">
+                <span style="font-size:13.5px; font-weight:800; color:#16332E;">${r.title}</span>
+                <span class="status-chip ${r.type === 'lost' ? 'pending' : ''}">ACTIVE &middot; ${r.type.toUpperCase()}</span>
+              </div>
+              <div style="font-size:11.5px; color:#6B7C78;">${r.type === 'found' ? 'Found near' : 'Last seen near'} ${r.location} &middot; ${r.when}</div>
+              <button type="button" class="resolve-btn" onclick="resolveUserReport('${r.id}')">Mark resolved &amp; remove</button>
+            </div>
+          `).join('')
+        : `<p class="modal-desc">You haven't submitted any active reports.</p>`;
+
+      reportsModalCard.innerHTML = `
+        <div class="modal-top">
+          <span class="modal-pill">ACTIVITY</span>
+          <button type="button" class="modal-close" onclick="closeModal('reportsModal')">&times;</button>
+        </div>
+        <h2 class="modal-title">My reports</h2>
+        <p class="modal-desc">Items you have reported on campus.</p>
+        <div style="margin-bottom:14px;">${listHtml}</div>
+        <button type="button" class="btn-modal-primary" onclick="closeModal('reportsModal')">Done</button>
+      `;
     }
 
-    function closeSignoutModal() {
-      document.getElementById('signoutModal').classList.remove('open');
+    function resolveUserReport(reportId) {
+      window.FindBackStore.removeReport(reportId);
+      syncMoreProfile();
     }
+
+    function openModal(id) {
+      syncMoreProfile();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function saveProfile() {
+      const nameVal = document.getElementById('profNameInput').value.trim() || 'Campus Student';
+      const emailVal = document.getElementById('profEmailInput').value.trim() || 'student@campus.edu';
+      const idVal = document.getElementById('profIdInput').value.trim() || '2026-01482';
+
+      window.FindBackStore.setUser({
+        username: nameVal,
+        email: emailVal,
+        studentId: idVal
+      });
+
+      syncMoreProfile();
+      closeModal('profileModal');
+    }
+
+    function handleSignOut() {
+      if (window.FindBackStore && window.FindBackStore.clearUser) {
+        window.FindBackStore.clearUser();
+      } else {
+        localStorage.removeItem('fb_user');
+      }
+      document.body.classList.remove('page-ready');
+      document.body.classList.add('page-leaving');
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 190);
+    }
+
+    document.addEventListener('DOMContentLoaded', syncMoreProfile);
   </script>
-  <script src="transitions.js"></script>
 </body>
 </html>
