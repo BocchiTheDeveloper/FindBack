@@ -12,12 +12,16 @@
       box-shadow: 0 20px 50px rgba(0,0,0,0.1); display: flex; flex-direction: column;
       position: relative; overflow: hidden;
     }
-    .scroll-area { flex: 1; overflow-y: auto; padding: 28px 20px 104px; }
+    .scroll-area { flex: 1; overflow-y: auto; padding: 28px 20px 112px; }
     .scroll-area::-webkit-scrollbar { display: none; }
     .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .greeting { font-size: 13px; color: #6B7C78; margin-bottom: 2px; }
     h1 { font-size: 24px; font-weight: 800; color: #16332E; }
-    .avatar { width: 40px; height: 40px; border-radius: 50%; background: #DCF0E9; border: 1px solid #C3E3D8; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%; background: #DCF0E9; border: 1px solid #C3E3D8;
+      display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800;
+      color: #1B7A6E; text-decoration: none; flex-shrink: 0;
+    }
     .search-bar {
       display: flex; align-items: center; gap: 10px; background: #FFFFFF;
       border: 1px solid #E1E9E6; border-radius: 16px; height: 46px; padding: 0 14px;
@@ -64,10 +68,10 @@
     /* Bottom Nav */
     .bottom-nav {
       position: absolute; bottom: 16px; left: 16px; right: 16px; height: 68px;
-      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
-      border: 1px solid #E2ECE8; border-radius: 26px; display: flex;
-      justify-content: space-around; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-      z-index: 5;
+      background: rgba(255,255,255,0.42); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.72); border-radius: 26px; display: flex;
+      justify-content: space-around; align-items: center; box-shadow: 0 12px 32px rgba(22,51,46,0.12);
+      z-index: 15;
     }
     .nav-item {
       display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -78,7 +82,8 @@
     /* Modal Backdrop & Dialogs */
     .modal-backdrop {
       position: absolute; inset: 0; background: rgba(22, 51, 46, 0.45);
-      backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center;
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center;
       padding: 20px; z-index: 20;
     }
     .modal-backdrop.open { display: flex; }
@@ -101,11 +106,11 @@
     }
     .modal-title { font-size: 22px; font-weight: 800; color: #16332E; margin-bottom: 14px; }
     .no-photo-box {
-      width: 100%; height: 132px; background: #EBF4F1; border-radius: 18px;
+      width: 100%; height: 120px; background: #EBF4F1; border-radius: 18px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 6px; color: #6B7C78; font-size: 12px; margin-bottom: 14px;
     }
-    .meta-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .meta-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 12px; }
     .meta-box { background: #F5F9F7; border-radius: 14px; padding: 10px 12px; }
     .meta-label { font-size: 10.5px; color: #7C8B87; margin-bottom: 3px; }
     .meta-val { font-size: 13px; font-weight: 700; color: #16332E; }
@@ -114,6 +119,9 @@
       height: 44px; background: #1B7A6E; color: #FFFFFF; font-size: 13px; font-weight: 700;
       border: none; border-radius: 14px; cursor: pointer; text-decoration: none;
       display: flex; align-items: center; justify-content: center;
+    }
+    .btn-modal-primary:disabled {
+      background: #D5E0DC; color: #6B7C78; cursor: not-allowed;
     }
     .btn-modal-outline {
       height: 44px; background: #FFFFFF; color: #16332E; font-size: 13px; font-weight: 700;
@@ -135,10 +143,10 @@
     <div class="scroll-area">
       <div class="header">
         <div>
-          <p class="greeting">Good day!</p>
+          <p id="greetingText" class="greeting">Good day!</p>
           <h1>Find what matters.</h1>
         </div>
-        <div class="avatar"></div>
+        <a href="more.html" id="userAvatar" class="avatar" title="Your profile">CS</a>
       </div>
 
       <a href="search.html" class="search-bar">
@@ -180,37 +188,7 @@
         <a href="search.html" class="see-all">See all</a>
       </div>
 
-      <div class="item-card">
-        <div class="item-info">
-          <div class="badge">FOUND ITEM</div>
-          <div class="item-title">Black wallet</div>
-          <div class="item-meta">Reported near the campus library • 2h ago</div>
-        </div>
-        <div class="item-right">
-          <div class="thumb">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B8E85" stroke-width="1.8">
-              <rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-          </div>
-          <button type="button" class="explore-btn" onclick="openItemModal('wallet')">Explore &rarr;</button>
-        </div>
-      </div>
-
-      <div class="item-card">
-        <div class="item-info">
-          <div class="badge">LOST ITEM</div>
-          <div class="item-title">Wireless earbuds</div>
-          <div class="item-meta">Last seen around the student center • Yesterday</div>
-        </div>
-        <div class="item-right">
-          <div class="thumb">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B8E85" stroke-width="1.8">
-              <rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-          </div>
-          <button type="button" class="explore-btn" onclick="openItemModal('earbuds')">Explore &rarr;</button>
-        </div>
-      </div>
+      <div id="recentReportsList"></div>
 
       <p class="caught-up">You're all caught up</p>
     </div>
@@ -267,8 +245,13 @@
           </div>
         </div>
 
+        <div class="meta-box" style="margin-bottom:16px;">
+          <div class="meta-label">Details</div>
+          <div id="modalDescVal" class="meta-val" style="font-weight:500;">No additional details.</div>
+        </div>
+
         <div class="modal-actions">
-          <a id="modalClaimBtn" href="report.html?type=lost" class="btn-modal-primary">I lost this item</a>
+          <button type="button" id="modalClaimBtn" class="btn-modal-primary" onclick="triggerClaimNotify()">I lost this item</button>
           <button type="button" class="btn-modal-outline" onclick="showStep('message')">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -296,7 +279,7 @@
         </div>
       </div>
 
-      <!-- Step 3: Prototype Preview Complete -->
+      <!-- Step 3: Prototype Preview / Claim Complete -->
       <div id="stepPreview" class="modal-card" style="display:none;">
         <div class="modal-top">
           <span class="modal-pill">PROTOTYPE</span>
@@ -308,49 +291,121 @@
     </div>
   </div>
 
+  <script src="transitions.js"></script>
   <script>
-    const itemsData = {
-      wallet: {
-        badge: 'FOUND ITEM',
-        title: 'Black wallet',
-        locLabel: 'Reported near',
-        locVal: 'Campus library',
-        when: '2h ago',
-        claimText: 'I lost this item',
-        claimHref: 'report.html?type=lost',
-        sampleMsg: 'Hi! I think this might be my wallet. Could we confirm a detail about it and arrange a pickup?'
-      },
-      earbuds: {
-        badge: 'LOST ITEM',
-        title: 'Wireless earbuds',
-        locLabel: 'Last seen near',
-        locVal: 'Student center',
-        when: 'Yesterday',
-        claimText: 'I found this item',
-        claimHref: 'report.html?type=found',
-        sampleMsg: 'Hi! I think I found your wireless earbuds near the student center. Let me know where we can meet!'
-      }
-    };
+    let allReports = [];
+    let currentActiveItem = null;
 
-    function openItemModal(key) {
-      const item = itemsData[key];
+    function renderHome() {
+      const user = window.FindBackStore.getUser();
+      document.getElementById('greetingText').textContent = `Good day, ${user.username}!`;
+      const initials = user.username
+        .split(/[\s_]+/)
+        .map(w => w[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 2) || 'FB';
+      document.getElementById('userAvatar').textContent = initials;
+
+      allReports = window.FindBackStore.getReports();
+      const container = document.getElementById('recentReportsList');
+      container.innerHTML = '';
+
+      allReports.forEach((item, idx) => {
+        const prefix = item.type === 'found' ? 'Reported near' : 'Last seen around';
+        const bountyTag = item.bounty ? ` • Bounty: ${item.bounty}` : '';
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-info">
+            <div class="badge">${item.badge}</div>
+            <div class="item-title">${item.title}</div>
+            <div class="item-meta">${prefix} ${item.location} • ${item.when}${bountyTag}</div>
+          </div>
+          <div class="item-right">
+            <div class="thumb">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B8E85" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <button type="button" class="explore-btn" onclick="openItemModal(${idx})">Explore &rarr;</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function openItemModal(index) {
+      const item = allReports[index];
+      if (!item) return;
+      currentActiveItem = item;
+
+      const isFound = item.type === 'found';
+      const alreadyClaimed = window.FindBackStore.isItemClaimed(item.id);
+      const claimBtn = document.getElementById('modalClaimBtn');
+
       document.getElementById('modalBadge').textContent = item.badge;
       document.getElementById('modalTitle').textContent = item.title;
-      document.getElementById('modalLocLabel').textContent = item.locLabel;
-      document.getElementById('modalLocVal').textContent = item.locVal;
+      document.getElementById('modalLocLabel').textContent = isFound ? 'Reported near' : 'Last seen near';
+      document.getElementById('modalLocVal').textContent = item.location;
       document.getElementById('modalWhenVal').textContent = item.when;
-      const claimBtn = document.getElementById('modalClaimBtn');
-      claimBtn.textContent = item.claimText;
-      claimBtn.href = item.claimHref;
+      document.getElementById('modalDescVal').textContent = item.description || 'No additional details.';
+
+      claimBtn.disabled = alreadyClaimed;
+      claimBtn.textContent = alreadyClaimed
+        ? (isFound ? 'Claim sent ✓' : 'Owner notified ✓')
+        : (isFound ? 'I lost this item' : 'I found this item');
 
       document.getElementById('msgAbout').textContent = `About: ${item.title}`;
-      document.getElementById('sampleMsgText').textContent = item.sampleMsg;
+      document.getElementById('sampleMsgText').textContent = isFound
+        ? `Hi! I think this ${item.title.toLowerCase()} might be mine. Could we confirm a detail about it and arrange a pickup?`
+        : `Hi! I think I found your ${item.title.toLowerCase()} near ${item.location}. Let me know where we can meet!`;
 
       showStep('details');
       document.getElementById('modalBackdrop').classList.add('open');
     }
 
+    function triggerClaimNotify() {
+      if (!currentActiveItem || window.FindBackStore.isItemClaimed(currentActiveItem.id)) return;
+      const isFound = currentActiveItem.type === 'found';
+      const previewCard = document.getElementById('stepPreview');
+
+      window.FindBackStore.markItemClaimed(currentActiveItem.id);
+
+      previewCard.querySelector('.modal-pill').textContent = 'CLAIM SENT';
+      previewCard.querySelector('.modal-title').textContent = isFound
+        ? 'Finder notified!'
+        : 'Owner notified!';
+      previewCard.querySelector('.proto-desc').textContent = isFound
+        ? `Your claim for "${currentActiveItem.title}" has been sent to the finder so you can verify details and arrange a pickup.`
+        : `The owner of "${currentActiveItem.title}" has been notified that you found their item.`;
+
+      if (!isFound) {
+        window.FindBackStore.addAlert({
+          category: 'lost',
+          title: `Someone found your ${currentActiveItem.title.toLowerCase()}!`,
+          desc: `A campus member reported finding your ${currentActiveItem.title.toLowerCase()} near ${currentActiveItem.location}.`,
+          query: currentActiveItem.title
+        });
+      } else {
+        window.FindBackStore.addAlert({
+          category: 'found',
+          title: `Claim on the ${currentActiveItem.title.toLowerCase()} you found`,
+          desc: `Someone says the ${currentActiveItem.title.toLowerCase()} reported near ${currentActiveItem.location} is theirs.`,
+          query: currentActiveItem.title
+        });
+      }
+
+      showStep('preview');
+    }
+
     function showStep(step) {
+      if (step === 'message') {
+        const previewCard = document.getElementById('stepPreview');
+        previewCard.querySelector('.modal-pill').textContent = 'PROTOTYPE';
+        previewCard.querySelector('.modal-title').textContent = 'Message preview complete';
+        previewCard.querySelector('.proto-desc').textContent = 'No message was sent. This preview shows what a reporter would receive.';
+      }
       document.getElementById('stepDetails').style.display = step === 'details' ? 'block' : 'none';
       document.getElementById('stepMessage').style.display = step === 'message' ? 'block' : 'none';
       document.getElementById('stepPreview').style.display = step === 'preview' ? 'block' : 'none';
@@ -359,7 +414,8 @@
     function closeModal() {
       document.getElementById('modalBackdrop').classList.remove('open');
     }
+
+    document.addEventListener('DOMContentLoaded', renderHome);
   </script>
-  <script src="transitions.js"></script>
 </body>
 </html>
