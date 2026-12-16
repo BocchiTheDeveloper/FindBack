@@ -91,7 +91,7 @@
     <h1>Welcome to FindBack</h1>
     <p class="subtitle">Sign in to continue, or create an account.</p>
 
-    <form onsubmit="handleAuthSubmit(event)">
+    <form onsubmit="handleSignin(event)">
       <label for="email">Email address</label>
       <input type="text" id="email" placeholder="you@example.com" required />
 
@@ -99,7 +99,7 @@
       <input type="password" id="password" placeholder="Enter your password" required />
 
       <div class="forgot-row">
-        <a href="#">Forgot password?</a>
+        <a href="#" onclick="return false;">Forgot password?</a>
       </div>
 
       <button type="submit" class="btn-primary">Sign in</button>
@@ -123,7 +123,7 @@
         </div>
         <p class="modal-sub">Join your campus community on FindBack.</p>
 
-        <form onsubmit="handleAuthSubmit(event)">
+        <form onsubmit="handleSignup(event)">
           <label for="reg-username">Username</label>
           <input type="text" id="reg-username" placeholder="e.g. john_vanguard" required />
 
@@ -142,6 +142,7 @@
     </div>
   </div>
 
+  <script src="transitions.js"></script>
   <script>
     function openSignupModal() {
       document.getElementById('signupModal').classList.add('open');
@@ -152,15 +153,43 @@
       document.getElementById('signupModal').classList.remove('open');
     }
 
-    function handleAuthSubmit(e) {
-      e.preventDefault();
+    function goHome() {
       document.body.classList.remove('page-ready');
       document.body.classList.add('page-leaving');
       setTimeout(() => {
         window.location.href = 'home.html';
       }, 190);
     }
+
+    function handleSignin(e) {
+      e.preventDefault();
+      const rawEmail = document.getElementById('email').value.trim();
+      const derivedName = rawEmail.includes('@')
+        ? rawEmail.split('@')[0]
+        : rawEmail;
+
+      if (window.FindBackStore) {
+        window.FindBackStore.setUser({
+          username: derivedName || 'Campus Student',
+          email: rawEmail.includes('@') ? rawEmail : `${rawEmail}@campus.edu`
+        });
+      }
+      goHome();
+    }
+
+    function handleSignup(e) {
+      e.preventDefault();
+      const username = document.getElementById('reg-username').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+
+      if (window.FindBackStore) {
+        window.FindBackStore.setUser({
+          username: username || 'Campus Student',
+          email: email || 'student@campus.edu'
+        });
+      }
+      goHome();
+    }
   </script>
-  <script src="transitions.js"></script>
 </body>
 </html>
