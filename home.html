@@ -41,8 +41,9 @@
       border-radius: 18px; padding: 20px 12px; text-align: center; text-decoration: none;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
     }
-    .quick-lost { background: #E3F1DF; color: #16332E; }
-    .quick-found { background: #FDE3E1; color: #16332E; }
+    /* Swapped colors: Lost = Coral/Peach, Found = Mint Green */
+    .quick-lost { background: #FDE3E1; color: #16332E; }
+    .quick-found { background: #E3F1DF; color: #16332E; }
     .quick-card span { font-size: 13px; font-weight: 700; }
     .section-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .see-all { font-size: 12px; font-weight: 700; color: #1B7A6E; text-decoration: none; }
@@ -65,17 +66,20 @@
     }
     .caught-up { text-align: center; font-size: 11.5px; color: #7C8B87; margin-top: 8px; }
 
-    /* Bottom Nav */
+    /* Clear Glass Bottom Nav */
     .bottom-nav {
       position: absolute; bottom: 16px; left: 16px; right: 16px; height: 68px;
-      background: rgba(255,255,255,0.42); backdrop-filter: blur(20px);
-      border: 1px solid rgba(255,255,255,0.72); border-radius: 26px; display: flex;
-      justify-content: space-around; align-items: center; box-shadow: 0 12px 32px rgba(22,51,46,0.12);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px) brightness(1.06);
+      -webkit-backdrop-filter: blur(10px) brightness(1.06);
+      border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 26px; display: flex;
+      justify-content: space-around; align-items: center;
+      box-shadow: 0 8px 24px rgba(22, 51, 46, 0.10), inset 0 1px 1px rgba(255, 255, 255, 0.75);
       z-index: 15;
     }
     .nav-item {
       display: flex; flex-direction: column; align-items: center; gap: 4px;
-      text-decoration: none; color: #7C8B87; font-size: 10px; font-weight: 600;
+      text-decoration: none; color: #52635F; font-size: 10px; font-weight: 600;
     }
     .nav-item.active { color: #1B7A6E; font-weight: 700; }
 
@@ -170,13 +174,13 @@
       <h3 class="section-title">Quick actions</h3>
       <div class="quick-grid">
         <a href="report.html?type=lost" class="quick-card quick-lost">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2.8">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E07A6B" stroke-width="2.8">
             <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
           <span>I lost something</span>
         </a>
         <a href="report.html?type=found" class="quick-card quick-found">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E07A6B" stroke-width="2.8">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B7A6E" stroke-width="2.8">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
           <span>I found something</span>
