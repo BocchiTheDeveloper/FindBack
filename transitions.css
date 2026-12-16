@@ -33,7 +33,7 @@ body.page-leaving .scroll-area {
   transform: translateY(-6px);
 }
 
-/* Fixed Clear Frosted-Glass Bottom Tab Bar */
+/* Clear Liquid-Glass Bottom Tab Bar (clean over light and dark elements) */
 .bottom-nav {
   position: absolute !important;
   bottom: 16px !important;
@@ -47,17 +47,65 @@ body.page-leaving .scroll-area {
   opacity: 1 !important;
   z-index: 999 !important;
 
-  /* Clear + Slightly Blurry Glass Effect */
-  background: rgba(255, 255, 255, 0.32) !important;
-  backdrop-filter: blur(16px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  /* Ultra-clear glass with crisp specular rim & subtle refraction */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  ) !important;
+  backdrop-filter: blur(10px) brightness(1.06) !important;
+  -webkit-backdrop-filter: blur(10px) brightness(1.06) !important;
   border: 1px solid rgba(255, 255, 255, 0.65) !important;
   border-radius: 26px !important;
   box-shadow:
-    0 10px 28px rgba(22, 51, 46, 0.12),
-    inset 0 1px 1px rgba(255, 255, 255, 0.85) !important;
+    0 8px 24px rgba(22, 51, 46, 0.10),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.25) !important;
   transform: translateZ(0) !important;
   transition: none !important;
+}
+
+/* Smooth adaptive transition for glass tint & icon colors */
+.bottom-nav {
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.bottom-nav .nav-item,
+.bottom-nav .nav-item svg {
+  transition: color 0.22s ease, stroke 0.22s ease, fill 0.22s ease;
+}
+
+/* Adaptive Light-Frost State when overlapping a dark element */
+.bottom-nav.over-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.62) 100%
+  ) !important;
+  backdrop-filter: blur(14px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+  border-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    0 10px 28px rgba(10, 26, 23, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 1) !important;
+}
+
+/* High-contrast white icons/labels over dark backgrounds */
+.bottom-nav.over-dark .nav-item {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.bottom-nav.over-dark .nav-item.active {
+  color: #A8F5E8 !important;
+}
+
+/* Keep the unread alert bell bright red/coral so it remains legible */
+.bottom-nav.over-dark a[href="alerts.html"].has-new-alert {
+  color: #FF7A6E !important;
+}
+.bottom-nav.over-dark a[href="alerts.html"].has-new-alert svg {
+  stroke: #FF7A6E !important;
 }
 
 /* Red Unread Alert Indicator on Bottom Nav */
@@ -254,31 +302,36 @@ html.dark-mode .earn-card {
   background: #1C3631 !important;
   border-color: #294A43 !important;
 }
+/* Swapped dark-mode colors: Lost = Coral/Red tint, Found = Mint Green tint */
 html.dark-mode .quick-lost {
-  background: #18362B !important;
-}
-html.dark-mode .quick-found {
   background: #382221 !important;
 }
-html.dark-mode .btn-lost {
+html.dark-mode .quick-found {
   background: #18362B !important;
+}
+html.dark-mode .btn-lost {
+  background: #382221 !important;
   color: #EDF5F2 !important;
 }
 html.dark-mode .btn-found {
-  background: #382221 !important;
+  background: #18362B !important;
   color: #EDF5F2 !important;
 }
 html.dark-mode .bottom-nav {
-  background: rgba(18, 34, 31, 0.38) !important;
-  backdrop-filter: blur(16px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  ) !important;
+  backdrop-filter: blur(10px) brightness(1.08) !important;
+  -webkit-backdrop-filter: blur(10px) brightness(1.08) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.5),
-    inset 0 1px 1px rgba(255, 255, 255, 0.12) !important;
+    0 10px 28px rgba(0, 0, 0, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16) !important;
 }
 html.dark-mode .nav-item {
-  color: #829690 !important;
+  color: #93A7A1 !important;
 }
 html.dark-mode .nav-item.active,
 html.dark-mode .back-link,
