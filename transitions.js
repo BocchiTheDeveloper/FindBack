@@ -314,3 +314,58 @@ document.addEventListener('contextmenu', (e) => {
 document.addEventListener('dragstart', (e) => {
   e.preventDefault();
 });
+
+// ==========================================
+// 6. Adaptive Bottom Tab Bar Over Dark Elements
+// ==========================================
+window.updateNavContrast = function () {
+  const nav = document.querySelector('.bottom-nav');
+  if (!nav) return;
+
+  const rect = nav.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+
+  // Sample 3 points across the tab bar (left, center, right)
+  const samplePoints = [
+    [rect.left + rect.width * 0.2, rect.top + rect.height * 0.5],
+    [rect.left + rect.width * 0.5, rect.top + rect.height * 0.5],
+    [rect.left + rect.width * 0.8, rect.top + rect.height * 0.5]
+  ];
+
+  let darkHits = 0;
+
+  samplePoints.forEach(([x, y]) => {
+    const stack = document.elementsFromPoint(x, y);
+    for (const el of stack) {
+      if (nav.contains(el) || el === nav) continue;
+
+      const bg = getComputedStyle(el).backgroundColor;
+      const match = bg && bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      if (match) {
+        const alpha = match[4] !== undefined ? parseFloat(match[4]) : 1;
+        if (alpha < 0.25) continue; // Ignore transparent wrappers
+
+        const r = parseInt(match[1], 10);
+        const g = parseInt(match[2], 10);
+        const b = parseInt(match[3], 10);
+        // Perceived luminance (0 = black, 255 = white)
+        const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (luminance < 145) {
+          darkHits++;
+        }
+        break; // Stop at the topmost visible background layer
+      }
+    }
+  });
+
+  nav.classList.toggle('over-dark', darkHits >= 2);
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const scroller = document.querySelector('.scroll-area');
+  if (scroller) {
+    scroller.addEventListener('scroll', window.updateNavContrast, { passive: true });
+  }
+  window.addEventListener('resize', window.updateNavContrast);
+  window.updateNavContrast();
+});
