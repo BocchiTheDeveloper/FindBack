@@ -372,3 +372,13 @@ html.dark-mode .app-desc {
 html.dark-mode .member-row + .member-row {
   border-top-color: #253B36 !important;
 }
+/* Scroll only when content overflows, but hide the visible scrollbar */
+.scroll-area {
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Edge / IE */
+}
+
+.scroll-area::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Android WebView */
+}
