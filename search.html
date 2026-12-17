@@ -12,7 +12,10 @@
       box-shadow: 0 20px 50px rgba(0,0,0,0.1); display: flex; flex-direction: column;
       position: relative; overflow: hidden;
     }
-    .scroll-area { flex: 1; overflow-y: auto; padding: 28px 20px 40px; }
+    .scroll-area {
+      flex: 1; overflow-y: auto; padding: 28px 20px 40px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
     .scroll-area::-webkit-scrollbar { display: none; }
     .back-link { display: inline-block; font-size: 13px; font-weight: 700; color: #1B7A6E; text-decoration: none; margin-bottom: 14px; }
     h1 { font-size: 26px; font-weight: 800; color: #16332E; margin-bottom: 16px; }
@@ -111,19 +114,28 @@
       display: flex; align-items: center; justify-content: center; gap: 6px;
     }
     .sample-box {
-      background: #F5F9F7; border: 1px solid #E3ECE9; border-radius: 16px; padding: 14px;
+      background: #F5F9F7; border: 1px solid #E3ECE9; border-radius: 16px; padding: 12px;
       margin: 14px 0 18px;
     }
-    .sample-label { font-size: 11px; color: #7C8B87; margin-bottom: 6px; }
-    .sample-text { font-size: 13px; color: #16332E; line-height: 1.45; }
-    .proto-desc { font-size: 13px; color: #52635F; line-height: 1.45; margin: 10px 0 18px; }
+    .sample-label { font-size: 11px; color: #7C8B87; margin-bottom: 6px; font-weight: 600; }
+    .msg-textarea {
+      width: 100%; min-height: 92px; border: 1px solid #DCE7E3; border-radius: 12px;
+      padding: 10px 12px; font-size: 13px; color: #16332E; background: #FFFFFF;
+      line-height: 1.45; resize: none; outline: none; font-family: inherit;
+    }
+    .msg-textarea:focus { border-color: #1B7A6E; }
+    .proto-desc { font-size: 13px; color: #52635F; line-height: 1.45; margin: 10px 0 14px; }
+    .sent-preview-box {
+      background: #F5F9F7; border: 1px solid #E3ECE9; border-radius: 14px;
+      padding: 12px; font-size: 12.5px; color: #16332E; line-height: 1.45; margin-bottom: 16px;
+    }
   </style>
   <link rel="stylesheet" href="transitions.css" />
 </head>
 <body>
   <div class="phone-frame">
     <div class="scroll-area">
-      <a href="home.html" class="back-link">&lsaquo; Home</a>
+      <a href="home.html" id="backLink" class="back-link">&lsaquo; Home</a>
       <h1>Search reports</h1>
 
       <div class="search-box">
@@ -197,31 +209,30 @@
         </div>
       </div>
 
-      <!-- Step 2: Message Reporter -->
+      <!-- Step 2: Editable Message Reporter -->
       <div id="stepMessage" class="modal-card" style="display:none;">
         <h2 class="modal-title" style="margin-bottom:4px;">Message reporter</h2>
         <p id="msgAbout" style="font-size:12.5px; color:#6B7C78;">About: Black wallet</p>
 
         <div class="sample-box">
-          <div class="sample-label">Sample message</div>
-          <div id="sampleMsgText" class="sample-text">
-            Hi! I think this might be my wallet. Could we confirm a detail about it and arrange a pickup?
-          </div>
+          <div class="sample-label">Your message</div>
+          <textarea id="msgTextarea" class="msg-textarea" placeholder="Write a message to the reporter..."></textarea>
         </div>
 
         <div class="modal-actions" style="grid-template-columns: 1fr 1fr;">
           <button type="button" class="btn-modal-outline" onclick="showStep('details')">Back to details</button>
-          <button type="button" class="btn-modal-primary" onclick="showStep('preview')">Preview send</button>
+          <button type="button" class="btn-modal-primary" onclick="sendCustomMessage()">Send message</button>
         </div>
       </div>
 
       <!-- Step 3: Prototype Preview / Claim Complete -->
       <div id="stepPreview" class="modal-card" style="display:none;">
         <div class="modal-top">
-          <span class="modal-pill">PROTOTYPE</span>
+          <span class="modal-pill">SENT</span>
         </div>
-        <h2 class="modal-title" style="margin-bottom:4px;">Message preview complete</h2>
-        <p class="proto-desc">No message was sent. This preview shows what a reporter would receive.</p>
+        <h2 class="modal-title" style="margin-bottom:4px;">Message sent!</h2>
+        <p class="proto-desc">Your message has been delivered to the reporter.</p>
+        <div id="sentMessagePreview" class="sent-preview-box" style="display:none;"></div>
         <button type="button" class="btn-modal-primary" style="width:100%;" onclick="closeModal()">Done</button>
       </div>
     </div>
@@ -345,7 +356,7 @@
         : (isFound ? 'I lost this item' : 'I found this item');
 
       document.getElementById('msgAbout').textContent = `About: ${item.title}`;
-      document.getElementById('sampleMsgText').textContent = isFound
+      document.getElementById('msgTextarea').value = isFound
         ? `Hi! I think this ${item.title.toLowerCase()} might be mine. Could we confirm a detail about it and arrange a pickup?`
         : `Hi! I think I found your ${item.title.toLowerCase()} near ${item.location}. Let me know where we can meet!`;
 
@@ -353,10 +364,32 @@
       document.getElementById('modalBackdrop').classList.add('open');
     }
 
+    function sendCustomMessage() {
+      const textarea = document.getElementById('msgTextarea');
+      const msg = textarea.value.trim();
+      if (!msg) {
+        textarea.focus();
+        return;
+      }
+      const previewCard = document.getElementById('stepPreview');
+      const previewBox = document.getElementById('sentMessagePreview');
+
+      previewCard.querySelector('.modal-pill').textContent = 'MESSAGE SENT';
+      previewCard.querySelector('.modal-title').textContent = 'Message sent!';
+      previewCard.querySelector('.proto-desc').textContent = currentActiveItem && currentActiveItem.type === 'found'
+        ? 'Your message was sent to the finder of this item.'
+        : 'Your message was sent to the owner of this item.';
+      previewBox.style.display = 'block';
+      previewBox.textContent = `"${msg}"`;
+
+      showStep('preview');
+    }
+
     function triggerClaimNotify() {
       if (!currentActiveItem || window.FindBackStore.isItemClaimed(currentActiveItem.id)) return;
       const isFound = currentActiveItem.type === 'found';
       const previewCard = document.getElementById('stepPreview');
+      const previewBox = document.getElementById('sentMessagePreview');
 
       window.FindBackStore.markItemClaimed(currentActiveItem.id);
 
@@ -365,35 +398,32 @@
         ? 'Finder notified!'
         : 'Owner notified!';
       previewCard.querySelector('.proto-desc').textContent = isFound
-        ? `Your claim for "${currentActiveItem.title}" has been sent to the finder so you can verify details and arrange a pickup.`
-        : `The owner of "${currentActiveItem.title}" has been notified that you found their item.`;
+        ? `We notified the finder that you claimed "${currentActiveItem.title}". They will reply to verify details and arrange a pickup.`
+        : `We notified the owner that you found "${currentActiveItem.title}"! They will reach out to arrange a return.`;
+      previewBox.style.display = 'none';
 
-      if (!isFound) {
-        window.FindBackStore.addAlert({
-          category: 'lost',
-          title: `Someone found your ${currentActiveItem.title.toLowerCase()}!`,
-          desc: `A campus member reported finding your ${currentActiveItem.title.toLowerCase()} near ${currentActiveItem.location}.`,
-          query: currentActiveItem.title
-        });
-      } else {
-        window.FindBackStore.addAlert({
-          category: 'found',
-          title: `Claim on the ${currentActiveItem.title.toLowerCase()} you found`,
-          desc: `Someone says the ${currentActiveItem.title.toLowerCase()} reported near ${currentActiveItem.location} is theirs.`,
-          query: currentActiveItem.title
-        });
+      if (currentActiveItem.isUserReport) {
+        if (!isFound) {
+          window.FindBackStore.addAlert({
+            category: 'lost',
+            title: `Someone found your ${currentActiveItem.title.toLowerCase()}!`,
+            desc: `A campus member reported finding your ${currentActiveItem.title.toLowerCase()} near ${currentActiveItem.location}.`,
+            query: currentActiveItem.title
+          });
+        } else {
+          window.FindBackStore.addAlert({
+            category: 'found',
+            title: `Claim on the ${currentActiveItem.title.toLowerCase()} you found`,
+            desc: `Someone says the ${currentActiveItem.title.toLowerCase()} reported near ${currentActiveItem.location} is theirs.`,
+            query: currentActiveItem.title
+          });
+        }
       }
 
       showStep('preview');
     }
 
     function showStep(step) {
-      if (step === 'message') {
-        const previewCard = document.getElementById('stepPreview');
-        previewCard.querySelector('.modal-pill').textContent = 'PROTOTYPE';
-        previewCard.querySelector('.modal-title').textContent = 'Message preview complete';
-        previewCard.querySelector('.proto-desc').textContent = 'No message was sent. This preview shows what a reporter would receive.';
-      }
       document.getElementById('stepDetails').style.display = step === 'details' ? 'block' : 'none';
       document.getElementById('stepMessage').style.display = step === 'message' ? 'block' : 'none';
       document.getElementById('stepPreview').style.display = step === 'preview' ? 'block' : 'none';
@@ -405,7 +435,17 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       renderReportsList();
-      const urlQuery = new URLSearchParams(window.location.search).get('q');
+      const params = new URLSearchParams(window.location.search);
+      const fromPage = params.get('from');
+      const backLink = document.getElementById('backLink');
+
+      // Show ‹ Alerts when navigating from the Alerts page
+      if (fromPage === 'alerts' || document.referrer.includes('alerts.html')) {
+        backLink.href = 'alerts.html';
+        backLink.innerHTML = '&lsaquo; Alerts';
+      }
+
+      const urlQuery = params.get('q');
       if (urlQuery) {
         searchInput.value = urlQuery;
         applyFilter(urlQuery);
