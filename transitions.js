@@ -16,6 +16,7 @@ window.applyFindBackPrefs();
 // 2. Centralized FindBack App State (localStorage)
 // ==========================================
 window.FindBackStore = {
+  // Default items belong to OTHER campus members (isUserReport: false)
   defaultReports: [
     {
       id: 'wallet',
@@ -39,7 +40,7 @@ window.FindBackStore = {
       description: 'White wireless earbuds in a charging case.',
       bounty: '₱100',
       photos: [],
-      isUserReport: true
+      isUserReport: false
     }
   ],
 
@@ -117,7 +118,16 @@ window.FindBackStore = {
   getReports() {
     const saved = localStorage.getItem('fb_reports');
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) {}
+      try {
+        const parsed = JSON.parse(saved);
+        // Ensure default items remain marked as posted by other users
+        return parsed.map(r => {
+          if (r.id === 'wallet' || r.id === 'earbuds') {
+            return { ...r, isUserReport: false };
+          }
+          return r;
+        });
+      } catch (e) {}
     }
     localStorage.setItem('fb_reports', JSON.stringify(this.defaultReports));
     return [...this.defaultReports];
@@ -332,7 +342,6 @@ window.updateNavContrast = function () {
   const rect = nav.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
 
-  // Sample 3 points across the tab bar (left, center, right)
   const samplePoints = [
     [rect.left + rect.width * 0.2, rect.top + rect.height * 0.5],
     [rect.left + rect.width * 0.5, rect.top + rect.height * 0.5],
@@ -350,17 +359,16 @@ window.updateNavContrast = function () {
       const match = bg && bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
       if (match) {
         const alpha = match[4] !== undefined ? parseFloat(match[4]) : 1;
-        if (alpha < 0.25) continue; // Ignore transparent wrappers
+        if (alpha < 0.25) continue;
 
         const r = parseInt(match[1], 10);
         const g = parseInt(match[2], 10);
         const b = parseInt(match[3], 10);
-        // Perceived luminance (0 = black, 255 = white)
         const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
         if (luminance < 145) {
           darkHits++;
         }
-        break; // Stop at the topmost visible background layer
+        break;
       }
     }
   });
