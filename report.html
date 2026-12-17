@@ -26,9 +26,8 @@
       display: flex; align-items: center; justify-content: space-between; font-size: 13px;
       font-weight: 700; cursor: pointer; color: #16332E;
     }
-    /* Swapped colors to match home.html: Lost = Coral/Peach, Found = Mint Green */
-    .btn-lost { background: #FDE3E1; }
-    .btn-found { background: #E3F1DF; }
+    .btn-lost { background: #E3F1DF; }
+    .btn-found { background: #FDE3E1; }
     .toggle-btn.selected { border-color: #1B7A6E; }
     .check-dot {
       width: 18px; height: 18px; border-radius: 50%; background: #1B7A6E; color: #FFF;
@@ -97,12 +96,12 @@
     }
     .nav-item.active { color: #1B7A6E; font-weight: 700; }
 
-    /* Blurred Backdrop & Report Submit Modal */
+    /* Centered Confirmation Modal */
     .modal-backdrop {
       position: absolute; inset: 0; background: rgba(22, 51, 46, 0.28);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      display: none; align-items: flex-end; justify-content: center;
-      padding: 20px 20px 36px; z-index: 20;
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 20;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
@@ -110,8 +109,8 @@
       box-shadow: 0 20px 44px rgba(0,0,0,0.16); animation: popIn 0.18s ease-out;
     }
     @keyframes popIn {
-      from { transform: translateY(12px) scale(0.96); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
     .modal-top-row {
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
@@ -228,7 +227,7 @@
       </a>
     </nav>
 
-    <!-- Blurred Background Submit Pop-up -->
+    <!-- Centered Blurred Submit Pop-up -->
     <div id="submitModal" class="modal-backdrop">
       <div class="modal-card">
         <div class="modal-top-row">
@@ -261,7 +260,6 @@
     const params = new URLSearchParams(window.location.search);
     if (params.get('type') === 'found') setType('found');
 
-    // Real Image Upload & Compression Logic
     let uploadedPhotos = [null, null, null];
     let activePhotoSlot = 0;
 
@@ -278,7 +276,6 @@
       reader.onload = function (e) {
         const img = new Image();
         img.onload = function () {
-          // Compress/resize image so it fits safely in localStorage
           const canvas = document.createElement('canvas');
           const maxWidth = 600;
           const scale = Math.min(1, maxWidth / img.width);
@@ -295,7 +292,7 @@
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
-      event.target.value = ''; // Reset input so the same file can be re-selected if needed
+      event.target.value = '';
     }
 
     function updatePhotoSlots() {
