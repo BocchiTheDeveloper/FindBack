@@ -121,29 +121,34 @@ window.FindBackStore = {
     return [...this.defaultReports];
   },
 
-  addReport({ type, title, location, description, bounty }) {
-    const reports = this.getReports();
-    const newReport = {
-      id: 'rep_' + Date.now(),
-      type: type,
-      badge: type === 'found' ? 'FOUND ITEM' : 'LOST ITEM',
-      title: title.trim() || (type === 'found' ? 'Found item' : 'Lost item'),
-      location: location.trim() || 'Campus grounds',
-      when: 'Just now',
-      description: description.trim() || 'No additional description provided.',
-      bounty: bounty || '',
-      isUserReport: true
-    };
-    reports.unshift(newReport);
+  addReport({ type, title, location, description, bounty, photos }) {
+  const reports = this.getReports();
+  const newReport = {
+    id: 'rep_' + Date.now(),
+    type: type,
+    badge: type === 'found' ? 'FOUND ITEM' : 'LOST ITEM',
+    title: title.trim() || (type === 'found' ? 'Found item' : 'Lost item'),
+    location: location.trim() || 'Campus grounds',
+    when: 'Just now',
+    description: description.trim() || 'No additional description provided.',
+    bounty: bounty || '',
+    photos: photos || [],
+    isUserReport: true
+  };
+  reports.unshift(newReport);
+  try {
     localStorage.setItem('fb_reports', JSON.stringify(reports));
+  } catch (err) {
+    alert('Storage is full—try using a smaller image.');
+  }
 
-    let pointsEarned = 0;
-    if (type === 'found') {
-      pointsEarned = 50;
-      this.addPoints(pointsEarned);
-    }
-    return { report: newReport, pointsEarned, totalPoints: this.getPoints() };
-  },
+  let pointsEarned = 0;
+  if (type === 'found') {
+    pointsEarned = 50;
+    this.addPoints(pointsEarned);
+  }
+  return { report: newReport, pointsEarned, totalPoints: this.getPoints() };
+},
 
   removeReport(reportId) {
     const updated = this.getReports().filter(r => r.id !== reportId);
